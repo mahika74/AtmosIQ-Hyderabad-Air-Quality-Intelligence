@@ -1,0 +1,13 @@
+pollutant,station_a,station_b,same_timestamp_pairs,pearson_co_movement_r,spearman_co_movement_rho,mean_difference_a_minus_b,median_absolute_difference,interpretation
+pm25_ug_m3,ECIL Kapra,IITH Kandi,41035,0.012534854513394035,-0.000981727712087791,-1.3400087729986596,8.590000000000003,spatial co-movement only; not sensor agreement or causal evidence
+pm25_ug_m3,ECIL Kapra,New Malakpet,50229,0.1447107752080664,0.057808063333645944,1.3193585378964343,7.949999999999999,spatial co-movement only; not sensor agreement or causal evidence
+pm25_ug_m3,ECIL Kapra,Zoo Park,53960,0.06874383772028318,0.10370427209329312,-15.296012787249815,20.65,spatial co-movement only; not sensor agreement or causal evidence
+pm25_ug_m3,IITH Kandi,New Malakpet,41031,0.24809387263369448,0.3387052134435576,1.672544417635446,7.829999999999998,spatial co-movement only; not sensor agreement or causal evidence
+pm25_ug_m3,IITH Kandi,Zoo Park,44486,0.3839440630139493,0.4347445709815072,-13.670745403048151,19.13,spatial co-movement only; not sensor agreement or causal evidence
+pm25_ug_m3,New Malakpet,Zoo Park,54434,0.22391265941279762,0.28008343977650846,-15.259501781974501,19.52,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,ECIL Kapra,IITH Kandi,40736,0.12008595675831933,0.1804250993564959,5.407502700314219,11.919999999999998,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,ECIL Kapra,New Malakpet,49872,0.29917588721004607,0.120557393869685,5.420081809432145,11.79,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,ECIL Kapra,Zoo Park,53452,0.1358329705710626,0.19302509094514567,-29.615949824141286,43.63,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,IITH Kandi,New Malakpet,40772,0.10066080764534016,0.13967360548226287,-0.3703411655057384,11.610000000000003,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,IITH Kandi,Zoo Park,43898,0.2744501710727846,0.32927091376330303,-34.63024215226206,39.41,spatial co-movement only; not sensor agreement or causal evidence
+pm10_ug_m3,New Malakpet,Zoo Park,53859,0.09776984236362865,0.06694243191371876,-31.58369093373438,49.709999999999994,spatial co-movement only; not sensor agreement or causal evidence

@@ -1,0 +1,9 @@
+station_name,pollutant,anomaly_observations,event_candidates
+ECIL Kapra,PM10,1708,200
+ECIL Kapra,PM2.5,2413,227
+IITH Kandi,PM10,964,142
+IITH Kandi,PM2.5,1593,198
+New Malakpet,PM10,2916,256
+New Malakpet,PM2.5,3081,332
+Zoo Park,PM10,1330,144
+Zoo Park,PM2.5,1255,143

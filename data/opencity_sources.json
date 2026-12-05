@@ -1,0 +1,141 @@
+{
+  "dataset_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports",
+  "package_id": "7a729fcc-f39e-498d-a577-1393a6e873b7",
+  "station_aliases": {
+    "ecil kapra": [
+      "ecil kapra",
+      "ecil"
+    ],
+    "iith kandi": [
+      "iith kandi",
+      "iith"
+    ],
+    "zoo park": [
+      "zoo park"
+    ],
+    "new malakpet": [
+      "new malakpet",
+      "malakpet"
+    ]
+  },
+  "default_profile": "quick",
+  "download_policy": {
+    "raw_files_are_immutable": true,
+    "existing_files_are_not_overwritten": true,
+    "full_profile_requires_explicit_selection": true
+  },
+  "fallback_catalogue_note": "Source-linked OpenCity resource metadata retained for traceability. In the user's environment, CKAN metadata and all eight direct CSV endpoints returned HTTP 403; do not automatically retry those hosts on every run.",
+  "resource_fallback": [
+    {
+      "id": "59c39101-c9de-4a75-90d8-2eac2be2609b",
+      "name": "ECIL Kapra TSPCB AQI Data 2017-2023 CSV",
+      "description": "Hourly observations, 2017-2023.",
+      "format": "CSV",
+      "url": "https://newdata.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/59c39101-c9de-4a75-90d8-2eac2be2609b/download/9c2add04-8e45-4186-b76f-f65d4feb237a.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/59c39101-c9de-4a75-90d8-2eac2be2609b",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2025-11-25",
+      "source_host_note": "Legacy resource download hosted on newdata.opencity.in"
+    },
+    {
+      "id": "3099e1db-6f06-4f7a-ac26-b18a9ac09190",
+      "name": "IITH Kandi TSPCB AQI Data 2017-2023 CSV",
+      "description": "Hourly observations, 2017-2023.",
+      "format": "CSV",
+      "url": "https://newdata.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/3099e1db-6f06-4f7a-ac26-b18a9ac09190/download/e056874a-59d2-4385-80b7-8027af67f85f.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/3099e1db-6f06-4f7a-ac26-b18a9ac09190",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2025-11-25",
+      "source_host_note": "Legacy resource download hosted on newdata.opencity.in"
+    },
+    {
+      "id": "64ae1a4e-3490-46a9-ac6c-ee45365712d3",
+      "name": "New Malakpet TSPCB AQI Data 2017-2023 CSV",
+      "description": "Hourly observations, 2017-2023.",
+      "format": "CSV",
+      "url": "https://newdata.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/64ae1a4e-3490-46a9-ac6c-ee45365712d3/download/17b80ce4-26e7-4de3-8574-280539b826e6.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/64ae1a4e-3490-46a9-ac6c-ee45365712d3",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2025-11-25",
+      "source_host_note": "Legacy resource download hosted on newdata.opencity.in"
+    },
+    {
+      "id": "5677201c-73e1-497d-bde4-15bb73fc917e",
+      "name": "Zoo Park TSPCB AQI Data 2017-2023 CSV",
+      "description": "Hourly observations, 2017-2023.",
+      "format": "CSV",
+      "url": "https://newdata.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/5677201c-73e1-497d-bde4-15bb73fc917e/download/778d4eed-44be-4fe5-8e0a-88a01247b062.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/5677201c-73e1-497d-bde4-15bb73fc917e",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2025-11-25",
+      "source_host_note": "Legacy resource download hosted on newdata.opencity.in"
+    },
+    {
+      "id": "0dbb78ca-8aba-43f9-b328-2be021693aff",
+      "name": "ECIL Kapra TSPCB 15 minute AQI Data for 2024-25 CSV",
+      "description": "15-minute observations for 2024-2025.",
+      "format": "CSV",
+      "url": "https://data.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/0dbb78ca-8aba-43f9-b328-2be021693aff/download/hyd-ecil-kapra-tspcb-2024-25.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/0dbb78ca-8aba-43f9-b328-2be021693aff",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2026-01-15",
+      "source_host_note": "Newer 15-minute resource hosted on data.opencity.in"
+    },
+    {
+      "id": "054a52fa-2552-438e-baab-8d9b22fed81b",
+      "name": "IITH Kandi TSPCB 15 minute AQI Data for 2024-25 CSV",
+      "description": "15-minute observations for 2024-2025.",
+      "format": "CSV",
+      "url": "https://data.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/054a52fa-2552-438e-baab-8d9b22fed81b/download/hyd-iith-kandi-tspcb-2024-25.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/054a52fa-2552-438e-baab-8d9b22fed81b",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2026-01-15",
+      "source_host_note": "Newer 15-minute resource hosted on data.opencity.in"
+    },
+    {
+      "id": "7845cc11-d201-4d2e-abb1-709e17fac038",
+      "name": "New Malakpet TSPCB 15 minute AQI Data for 2024-25 CSV",
+      "description": "15-minute observations for 2024-2025.",
+      "format": "CSV",
+      "url": "https://data.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/7845cc11-d201-4d2e-abb1-709e17fac038/download/hyd-new-malakpet-tspcb-2024-25.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/7845cc11-d201-4d2e-abb1-709e17fac038",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2026-01-15",
+      "source_host_note": "Newer 15-minute resource hosted on data.opencity.in"
+    },
+    {
+      "id": "aaeed9d4-5769-4641-b94f-cc73bcbcd6a9",
+      "name": "Zoo Park TSPCB 15 minute AQI Data for 2024-25 CSV",
+      "description": "15-minute observations for 2024-2025.",
+      "format": "CSV",
+      "url": "https://data.opencity.in/dataset/7a729fcc-f39e-498d-a577-1393a6e873b7/resource/aaeed9d4-5769-4641-b94f-cc73bcbcd6a9/download/hyd-zoo-park-tspcb-2024-25.csv",
+      "resource_page": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/aaeed9d4-5769-4641-b94f-cc73bcbcd6a9",
+      "license_title": "Other (Public Domain)",
+      "license_id": "Public Domain",
+      "credit": "Vivek Mathew",
+      "metadata_last_updated": "2026-01-15",
+      "source_host_note": "Newer 15-minute resource hosted on data.opencity.in"
+    }
+  ],
+  "scope": "Hyderabad OpenCity four-station pilot resource catalogue. The catalogue is loaded locally; no remote API or download host is contacted by the Phase 2 runner.",
+  "access_policy": {
+    "automatic_remote_requests": false,
+    "reason": "The user confirmed HTTP 403 responses from the CKAN metadata API and all eight direct CSV URLs. The project does not retry or bypass provider access controls.",
+    "intake_method": "download through the source provider normal browser interface where permitted, then place unchanged CSVs under data/raw/opencity/",
+    "raw_files_are_immutable": true
+  }
+}

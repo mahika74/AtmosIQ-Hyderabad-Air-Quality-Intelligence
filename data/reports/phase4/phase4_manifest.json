@@ -1,0 +1,273 @@
+{
+  "summary": {
+    "phase": "phase4_exploratory_data_analysis",
+    "status": "completed_with_review_flags",
+    "run_id": "20261205T131612595627Z",
+    "generated_utc": "2026-12-05T13:16:12.595665+00:00",
+    "phase3_run_id": "20261205T131541609169Z",
+    "source_files_verified": 8,
+    "historical_aqi_observations_analysed": 79545,
+    "pollutant_observations_analysed": 280704,
+    "station_count": 4,
+    "stations": [
+      "ECIL Kapra",
+      "IITH Kandi",
+      "New Malakpet",
+      "Zoo Park"
+    ],
+    "pm25_valid_observations": 229790,
+    "pm10_valid_observations": 228911,
+    "source_interval_minutes": 15,
+    "local_reporting_timezone": "Asia/Kolkata",
+    "source_timestamp_timezone": "UTC, explicit offset retained in Phase 3",
+    "historical_aqi_timezone": "unresolved; not converted",
+    "missing_values_imputed": false,
+    "resampling_performed": false,
+    "historical_aqi_merged_with_pollutants": false,
+    "causal_claims_made": false,
+    "models_trained": false,
+    "coordinates_inferred": false,
+    "outputs": [
+      "charts/daily_pollutant_trends_ist.png",
+      "charts/diurnal_profiles_ist.png",
+      "charts/historical_aqi_distributions.png",
+      "charts/historical_aqi_monthly_trends.png",
+      "charts/monthly_measurement_coverage_heatmap.png",
+      "charts/pollutant_distributions_by_station.png",
+      "charts/station_pm_coverage.png",
+      "charts/weather_pollutant_spearman_heatmap.png",
+      "cross_station_same_timestamp_associations.csv",
+      "daily_pollutant_summary_ist.csv",
+      "day_of_week_profile_ist.csv",
+      "feature_missingness_by_station.csv",
+      "historical_aqi_hour_of_day_profile.csv",
+      "historical_aqi_monthly_summary.csv",
+      "historical_aqi_overall_summary.csv",
+      "historical_aqi_yearly_summary.csv",
+      "hour_of_day_profile_ist.csv",
+      "month_of_year_profile_ist.csv",
+      "monthly_pollutant_summary_ist.csv",
+      "pollutant_correlations_by_station.csv",
+      "pollutant_descriptive_statistics.csv",
+      "quality_flag_summary.csv",
+      "sensor_resolution_review.csv",
+      "station_comparison_pm25_pm10.csv",
+      "weather_relationships_by_station.csv",
+      "weekday_weekend_comparison_ist.csv"
+    ]
+  },
+  "phase3_provenance": {
+    "phase3_run_id": "20261205T131541609169Z",
+    "phase3_status": "completed_with_review_flags",
+    "source_files_verified": 8,
+    "historical_rows": 79545,
+    "pollutant_rows": 280704,
+    "source_files": [
+      {
+        "source_file": "9c2add04-8e45-4186-b76f-f65d4feb237a.csv",
+        "size_bytes": 80903,
+        "sha256": "2f058b64281523e6c4a226d4d05c53177c7f7b6608bd6e771776e5077e55f5c4",
+        "md5": "b558e5c15157a893d0bb54a3ff175544"
+      },
+      {
+        "source_file": "hyd-ecil-kapra-tspcb-2024-25.csv",
+        "size_bytes": 13583666,
+        "sha256": "01761012807253d62e515f3fad86c312142ffbcee20d723456df793b324da7fe",
+        "md5": "6427f4efaa5663ad62d785a56efbd870"
+      },
+      {
+        "source_file": "e056874a-59d2-4385-80b7-8027af67f85f.csv",
+        "size_bytes": 80401,
+        "sha256": "f328df8fcc8db3dffd4ffffc61061e28bd4e9df1948b5beefd0f2a6ae6e5e5f2",
+        "md5": "eebff45d22f8d12b5aff99afd14fc8b0"
+      },
+      {
+        "source_file": "hyd-iith-kandi-tspcb-2024-25.csv",
+        "size_bytes": 12964138,
+        "sha256": "a6d0d6ae48e08d707285db3148bb2e3411776bd7ded9508d86c1ef441c88ce7f",
+        "md5": "919732a4a0bf6a71e2778106b577b0c9"
+      },
+      {
+        "source_file": "17b80ce4-26e7-4de3-8574-280539b826e6.csv",
+        "size_bytes": 79803,
+        "sha256": "75039f7f258d040c4524dd5fc783cc6674fdb455880369090f6afbaec528c7d9",
+        "md5": "cb7fbbf239b3679af93e7079e551cd80"
+      },
+      {
+        "source_file": "hyd-new-malakpet-tspcb-2024-25.csv",
+        "size_bytes": 13625375,
+        "sha256": "5941da6d2df233011b0fe73d69b5cad2e8818ac655a6f8fb7162d44bee5c6138",
+        "md5": "9641f316f072a6516168fc80bb9afafd"
+      },
+      {
+        "source_file": "778d4eed-44be-4fe5-8e0a-88a01247b062.csv",
+        "size_bytes": 272485,
+        "sha256": "1aa7dc32b90ead78d979116e190947e0500c00b67e1af1a3d7c1056bb770d322",
+        "md5": "69a4efa224551b94f22169a700aca6d6"
+      },
+      {
+        "source_file": "hyd-zoo-park-tspcb-2024-25.csv",
+        "size_bytes": 13172070,
+        "sha256": "b121da03f9df58b1a365d537e053a072f96f448e58687868ac58ca41fbf8e926",
+        "md5": "c816d272a9d83b72b05562b3e84722f2"
+      }
+    ],
+    "pollutant_parquet": {
+      "size_bytes": 8151073,
+      "sha256": "4675b8fa93f5335a3db81c83c91f046ba0ee14446dcf640820ba1fd3987155b7",
+      "md5": "8fce880e7b7aefd7afd73eadb14595de"
+    },
+    "historical_parquet": {
+      "size_bytes": 698922,
+      "sha256": "d3f3f9887460ba1c070d709427eac95ce56a43c9a706e74573ed743fe6a0d3c4",
+      "md5": "f54cfbf95db6101fff8bc4c35955f628"
+    }
+  },
+  "runtime": {
+    "python": "3.13.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "output_hashes": {
+    "charts/daily_pollutant_trends_ist.png": {
+      "size_bytes": 574972,
+      "sha256": "2f9a518f72960917625139166a4f1285072f86efd44d3e3c5b74a82046df3c9b",
+      "md5": "ccedbc37c0517afb4e923f6bbd0d6593"
+    },
+    "charts/diurnal_profiles_ist.png": {
+      "size_bytes": 159237,
+      "sha256": "2849c3c741eba4e2f7f064453ffe6c22b8d6fa7d1cfbd3897712c7f988ffe7ad",
+      "md5": "dd957dba8d7470570f7b80d9d2a67527"
+    },
+    "charts/historical_aqi_distributions.png": {
+      "size_bytes": 83126,
+      "sha256": "2b1b77b5c6c7e049c36e2e2037c436b8df5bb8756fa6d0fdd3310f20cd4d5204",
+      "md5": "4ecf560f101e852a84662d85607894c5"
+    },
+    "charts/historical_aqi_monthly_trends.png": {
+      "size_bytes": 133037,
+      "sha256": "d1fe96351c2737c2e9fd1a56eb781c6b4f96191334490ac0c2b169b1de3ddfcd",
+      "md5": "1f627f92dcb61dd6dcf8f13c8d5f4e15"
+    },
+    "charts/monthly_measurement_coverage_heatmap.png": {
+      "size_bytes": 79131,
+      "sha256": "c137c8d39967fce3d928731bc98b8c99fbd350d9e78dd83e2255f7694b53fd69",
+      "md5": "608027e8572e58ae6f52a37e747ac4c5"
+    },
+    "charts/pollutant_distributions_by_station.png": {
+      "size_bytes": 209535,
+      "sha256": "d0cf8f17892f4c180b818305453a98bde1c2d65c9d6593ef2148f5a79541db88",
+      "md5": "c6346e6acb618bd7f13c2d8a296353eb"
+    },
+    "charts/station_pm_coverage.png": {
+      "size_bytes": 38099,
+      "sha256": "118b348ef2dd5a20ba88cc71a366e60fa8b6845a237a0003d8e6141d5d557825",
+      "md5": "4295fa057d4dda0292dbae6a7541249c"
+    },
+    "charts/weather_pollutant_spearman_heatmap.png": {
+      "size_bytes": 144064,
+      "sha256": "76163a25520a160a086974575755e71dbaad26ff50ac6edb765eb55f476f4654",
+      "md5": "ea40c8ac4fbcbc11ac2821a4eda0ebb0"
+    },
+    "cross_station_same_timestamp_associations.csv": {
+      "size_bytes": 2292,
+      "sha256": "ee47bd4ef15fa97d2e113ee9d4c85226cafcc7fed41e18655939cde7c868d00f",
+      "md5": "2779435061301711963d4876e8797c30"
+    },
+    "daily_pollutant_summary_ist.csv": {
+      "size_bytes": 422339,
+      "sha256": "1057beab3060756c154490adf6d2369bc9333a27e80f3945f3a4ed84d631ade9",
+      "md5": "a1951e5b25c18c67bda05c7dbb1dac0b"
+    },
+    "day_of_week_profile_ist.csv": {
+      "size_bytes": 3356,
+      "sha256": "26aed1ed5a4e387fe0a1eada0a4acaa7719784a231f7e0ffa58499a6101dcc2a",
+      "md5": "3a8d72f14d912765f53d91dd60e6ceed"
+    },
+    "feature_missingness_by_station.csv": {
+      "size_bytes": 5553,
+      "sha256": "75cc36678ba6bc46702c47e1384adab0878283be08edc63f9b2c1d250336e03e",
+      "md5": "646dc5dfa1fd86593a3ba410027a389c"
+    },
+    "historical_aqi_hour_of_day_profile.csv": {
+      "size_bytes": 4055,
+      "sha256": "44171d8afd7a6690a8de673475b62fc5b5b3a3eb94b8ecf48fd0a3ad7bcf74cc",
+      "md5": "6034e593cac91f3c7a4074380eb41408"
+    },
+    "historical_aqi_monthly_summary.csv": {
+      "size_bytes": 6171,
+      "sha256": "035ba6c80ef6ae7b4f232aebf336934e8759318c4c1c6de0cc36c14da7c61c3a",
+      "md5": "92ca99c759689acfe6297f1f8a42509f"
+    },
+    "historical_aqi_overall_summary.csv": {
+      "size_bytes": 712,
+      "sha256": "d62ec0a157c8f3794d73f4c714d96a8b4a0bdf2b6943e23f15cf050b373fa76b",
+      "md5": "0a7560a308235eb2791dd8094b9f1743"
+    },
+    "historical_aqi_yearly_summary.csv": {
+      "size_bytes": 789,
+      "sha256": "45c39e566027d1ef9f70baa2dd1ed1726b7a4aabd037c249ed0e72dafefaf363",
+      "md5": "e8b7749e77686e317388bfa4280302f3"
+    },
+    "hour_of_day_profile_ist.csv": {
+      "size_bytes": 9500,
+      "sha256": "d90f5937e8fde00054af68d5e70a9eb1624c3d0d46e6025577b93e92a82a59f0",
+      "md5": "63305956d7cd9cc8989938744f7c2dd6"
+    },
+    "month_of_year_profile_ist.csv": {
+      "size_bytes": 4971,
+      "sha256": "b15f98839393d8e1cbb8b62637c4a9781796d3d295f3fa3891fe685bc25a68a1",
+      "md5": "39dfcaa14493e9fdfb2fed8121959f9d"
+    },
+    "monthly_pollutant_summary_ist.csv": {
+      "size_bytes": 11550,
+      "sha256": "1d92fa9eae3d9b14466d6b5889fe24ad3c2f2d48ded188a39cecfa21f3cbf2f9",
+      "md5": "103de562d2edbe1e22424a642a223eab"
+    },
+    "PHASE4_EDA_REPORT.md": {
+      "size_bytes": 7937,
+      "sha256": "b10b4526a1689483d035e6e0d8655157feaf83f3edbd6e4a55e3f240b8d3dd63",
+      "md5": "16e2825b1ca0a8197623d0ab527955a1"
+    },
+    "phase4_summary.json": {
+      "size_bytes": 2152,
+      "sha256": "f0d50381745d1f422244d376aa94c62cc2e00b98af252a24ff2d958a4043513b",
+      "md5": "2345b12d2b2e96dfa0b57b1346d98a0e"
+    },
+    "pollutant_correlations_by_station.csv": {
+      "size_bytes": 33374,
+      "sha256": "9b5dd141dec136a66f3027ba887d332b47132ece94dea1796e98c70ad129063d",
+      "md5": "7be3336c219cdfcfd87d7d02c3b239c4"
+    },
+    "pollutant_descriptive_statistics.csv": {
+      "size_bytes": 16055,
+      "sha256": "584dc28d2726770960e780ec6e4c65638398bd807cbb3fe32329d0305d5b0ea1",
+      "md5": "0d1b14f5d96178ff32687789b83d8985"
+    },
+    "quality_flag_summary.csv": {
+      "size_bytes": 3343,
+      "sha256": "6b3d40640d9ac90448087babecaf49b348bef8eb0b3acd4c6d0b3af7ad1d931b",
+      "md5": "9a888604bdecf1496c06a72aa6ffaf5d"
+    },
+    "sensor_resolution_review.csv": {
+      "size_bytes": 1103,
+      "sha256": "3723ebfdfd14d6ad587396df0bc6aaacad9720b0a510067f5e5a1f301c900b91",
+      "md5": "99b63d4a3b2208c5caaebe07d95f672e"
+    },
+    "station_comparison_pm25_pm10.csv": {
+      "size_bytes": 1758,
+      "sha256": "11d4f8281f9f9aec83dc550ac19bbc47e10bbd354430717e5774b03800c8c3bb",
+      "md5": "6eb4d5cc54ef1fbf93a100758057a40b"
+    },
+    "weather_relationships_by_station.csv": {
+      "size_bytes": 10161,
+      "sha256": "8b8c067d32faad4068d661737d4efa4aca88695bf99f8975fa7e5f381cf2d62c",
+      "md5": "f68c754bec17f2864fd77094ee559b2a"
+    },
+    "weekday_weekend_comparison_ist.csv": {
+      "size_bytes": 1018,
+      "sha256": "a289799a186e2430d158fd4dee18e4a73c4359a5f88b284e5f54feeefc4aff85",
+      "md5": "0d7fc3839188d906573335acbafd9e91"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "run_id": "20261205T131629959664Z",
+  "status": "verified",
+  "output_count": 36,
+  "outputs": [
+    {
+      "path": "charts/example_test_forecast.png",
+      "bytes": 191863,
+      "sha256": "ebbdf20923f4b80b87b8daa0084d852852cdb872da822b819c99577b34f0eaed"
+    },
+    {
+      "path": "charts/permutation_feature_importance.png",
+      "bytes": 98107,
+      "sha256": "7c4d5f9040d65960f6efd92bf2ec44f8ae92f128459d4c10ce6e3c9be9cb5e4b"
+    },
+    {
+      "path": "charts/prediction_interval_coverage.png",
+      "bytes": 48792,
+      "sha256": "7c9b1d8c3648e910fa42dac490b8cd1e3f40aac8881ea9c8c5401c86038048ad"
+    },
+    {
+      "path": "charts/test_mae_ecil_kapra.png",
+      "bytes": 79004,
+      "sha256": "48b42c363aec441a3e5a199082ae83c4c75dcfb0ce7e3a08d3f89d6e327cfb6c"
+    },
+    {
+      "path": "charts/test_mae_iith_kandi.png",
+      "bytes": 85420,
+      "sha256": "8d8fef5af2190a8df8596708799749bebfe2661a277e277bc4f99c86a23f7e76"
+    },
+    {
+      "path": "charts/test_mae_new_malakpet.png",
+      "bytes": 83641,
+      "sha256": "572f324a249ee99021ad1775ff8ef065836975ee1cbd92e2c3b0282bd865af19"
+    },
+    {
+      "path": "charts/test_mae_zoo_park.png",
+      "bytes": 85306,
+      "sha256": "3b1283cc3876cda21ffc156adf00f1a8b8e792d3a8c523ce1086c36ef8f1f72c"
+    },
+    {
+      "path": "charts/test_residual_distribution.png",
+      "bytes": 40187,
+      "sha256": "24e460d0a2cc5a7bd222e77cc60a3745c601ea4b5842053da58cd5dcbf2636c8"
+    },
+    {
+      "path": "forecast_metrics_by_station_horizon.csv",
+      "bytes": 8887,
+      "sha256": "72e0e5d4dee32505610036d8ad83967c87b01a53ee18a64101d2cc61d78fe6ad"
+    },
+    {
+      "path": "forecast_skill_vs_baselines.csv",
+      "bytes": 4767,
+      "sha256": "784deb8a1faab84888081f0c3be8e135a28869ee2d28c0bc4313add2c1c27f8b"
+    },
+    {
+      "path": "forecast_split_summary.csv",
+      "bytes": 3541,
+      "sha256": "54a5c7b221c1ab8b509d735cf7a1d685245a459c02e27d5acd4b7015898ac117"
+    },
+    {
+      "path": "forecast_test_predictions.csv",
+      "bytes": 26737324,
+      "sha256": "392a065f1b2697d1b540a480c1bebb2e68aff0d21600b8384ca39ad15352fb0f"
+    },
+    {
+      "path": "models/ecil_kapra__12h.joblib",
+      "bytes": 107956,
+      "sha256": "437648abd1619e04e694e61981ef1c4567e344b57fd6878112abf5933e8616e8"
+    },
+    {
+      "path": "models/ecil_kapra__1h.joblib",
+      "bytes": 105233,
+      "sha256": "4eb69ec70db900a74a47af3fa6c8577d51522bf7c9ec19610b6f9102b274fd9a"
+    },
+    {
+      "path": "models/ecil_kapra__24h.joblib",
+      "bytes": 108597,
+      "sha256": "aad78085d173f0605abac3cea69b3e01e35aba5d1051152ddf57c07dd7ec11d0"
+    },
+    {
+      "path": "models/ecil_kapra__3h.joblib",
+      "bytes": 108258,
+      "sha256": "5bea1d3e35259c0289453c4dcde231c48e6336d127b3ec2a3a01e349240aa47e"
+    },
+    {
+      "path": "models/ecil_kapra__6h.joblib",
+      "bytes": 108268,
+      "sha256": "9f370912d57c4442f23720f4cd764e1552d8be17cb2a81ac3bb6352225859e0a"
+    },
+    {
+      "path": "models/iith_kandi__12h.joblib",
+      "bytes": 110174,
+      "sha256": "d96be12d06ff6898a34cc17a0fa8c536b9479d400a510eee4c4913b82f8896e2"
+    },
+    {
+      "path": "models/iith_kandi__1h.joblib",
+      "bytes": 108025,
+      "sha256": "4bdfb7b9061940f3b50ffba310ad817451e83cc837ef76088c89ca9c75cf9bf3"
+    },
+    {
+      "path": "models/iith_kandi__24h.joblib",
+      "bytes": 110515,
+      "sha256": "ebda4abb3251fce4db22aa7cdb10586523f61efde2f908c10d3ce99527507141"
+    },
+    {
+      "path": "models/iith_kandi__3h.joblib",
+      "bytes": 109310,
+      "sha256": "2ece67efb045efd10cbab6b7d2085e90e8a77443ba58f551468f2b9c7283c9f8"
+    },
+    {
+      "path": "models/iith_kandi__6h.joblib",
+      "bytes": 110538,
+      "sha256": "b5cd272a5c52aac64a50470f1f11408f8bcd965d68d0456ce53ddcb367903bde"
+    },
+    {
+      "path": "models/new_malakpet__12h.joblib",
+      "bytes": 110163,
+      "sha256": "76df9975967736cc995a35bb97444fdf47a20873e59ae6b874c07563449c841a"
+    },
+    {
+      "path": "models/new_malakpet__1h.joblib",
+      "bytes": 106311,
+      "sha256": "0a85ad60fb5cce5d482112b4a8eacbaaa34376555c2a71dd3e4c5a0fd3cbdc8e"
+    },
+    {
+      "path": "models/new_malakpet__24h.joblib",
+      "bytes": 109697,
+      "sha256": "2c967169968810717680637b4f9bf702463c397955981a783cc6bbe1d3f62b84"
+    },
+    {
+      "path": "models/new_malakpet__3h.joblib",
+      "bytes": 108900,
+      "sha256": "9a781ae59d02e08a00b3e8d621af194ebe72b2e944489c3ee046ecd8a22263a0"
+    },
+    {
+      "path": "models/new_malakpet__6h.joblib",
+      "bytes": 110128,
+      "sha256": "76926686c273a4ce0eee300b73bddb01a593e72efa70fc237f4e726fac9b1a38"
+    },
+    {
+      "path": "models/zoo_park__12h.joblib",
+      "bytes": 103248,
+      "sha256": "a406d0d51a2423aeed2ebe0d6cd73ab8a6bb8535cf946bcd3e1d73963172013e"
+    },
+    {
+      "path": "models/zoo_park__1h.joblib",
+      "bytes": 101882,
+      "sha256": "50c37878ff9cc8c5e489046238b9aa48c4220f531d9b56510e594605e832f649"
+    },
+    {
+      "path": "models/zoo_park__24h.joblib",
+      "bytes": 102937,
+      "sha256": "032433637410dbb8d393814a1a6882064513e2fd06c87082dce42e0a110e642e"
+    },
+    {
+      "path": "models/zoo_park__3h.joblib",
+      "bytes": 103291,
+      "sha256": "d882156ca6fde4b18919e4b3fcc8efd8f2b0bdf3371d7a7d951be3f583ea9d6c"
+    },
+    {
+      "path": "models/zoo_park__6h.joblib",
+      "bytes": 103687,
+      "sha256": "1ff9976b030443dc6730d1ec73568b9e0f83fbcff04927895a074b8cc1ff4206"
+    },
+    {
+      "path": "permutation_feature_importance.csv",
+      "bytes": 72042,
+      "sha256": "45d153cc640af03908852d1b2d65565ccda987f2da5e32767f1157e83f3e87a0"
+    },
+    {
+      "path": "PHASE5_FORECAST_REPORT.md",
+      "bytes": 8983,
+      "sha256": "a2150ffe17ba955cc6f6f206940589f893fdf3e45f4ddf63f2e03fd50282cb39"
+    },
+    {
+      "path": "phase5_summary.json",
+      "bytes": 4693,
+      "sha256": "7370e044cd3778bafb348037311841160c46576b5951db5600f0438ce79dcabf"
+    },
+    {
+      "path": "prediction_interval_summary.csv",
+      "bytes": 2161,
+      "sha256": "609b6535aa4b2dac3b0a5bfda7f8285d13d261935e2b80d26555264c060e49e2"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# Python environments and caches
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend build output
+node_modules/
+**/node_modules/
+frontend/dist/
+**/dist/
+npm-debug.log*
+yarn-debug.log*
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+secrets.json
+credentials.json
+service-account*.json
+
+# Local/editor/OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
+
+# Temporary/intermediate processing only.
+# Keep raw source CSVs, curated Parquet datasets, phase manifests, reports,
+# charts, and forecast/anomaly outputs under data/ in version control.
+data/interim/**
+!data/interim/.gitkeep
+
+# Preserve the active outer project; ignore an old nested migration copy if present.
+/AtmosIQ-Phase6-Intelligence/
+
+/Lib/
+/Scripts/

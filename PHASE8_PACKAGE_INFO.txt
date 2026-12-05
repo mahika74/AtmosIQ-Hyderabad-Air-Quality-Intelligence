@@ -1,0 +1,28 @@
+AtmosIQ Phase 8 — Testing and Deployment
+
+This package adds:
+- Same-origin production serving of the React build from FastAPI.
+- Standard security response headers and production API-docs disablement.
+- Read-only pinned runtime dependencies.
+- Windows Phase 8 verification and local production launchers.
+- A real-data API acceptance script for the Phase 3–6 artefacts.
+- Dockerfile, Compose configuration and deployment documentation.
+- Phase 8 production-serving regression tests.
+
+Windows local production:
+  VERIFY_PHASE8.bat
+  RUN_PHASE8.bat
+
+Docker Compose:
+  docker compose up --build -d
+  docker compose logs -f atmosiq
+  docker compose down
+
+Important:
+- Generated Phase 3–6 outputs must exist in data/ before runtime acceptance.
+- This package has not been deployed to a public host. Domain, TLS and hosting account configuration remain user-side.
+- Forecasts remain retrospective evaluation results, not live predictions.
+
+Build workspace verification: 99 Python tests passed, 3 dependency-gated tests skipped.
+Phase 8.1 correction: isolated the legacy Phase 2 pre-ingestion API contract tests from the completed Phase 6 station registry. Live API behavior and dashboard data are unchanged.
+The frontend/npm install and Docker container build are not verified in this workspace; see docs/PHASE8_BUILD_VALIDATION.md.

@@ -1,0 +1,33 @@
+.git
+.github
+.venv
+**/.venv
+venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+**/.pytest_cache
+.ruff_cache
+.mypy_cache
+node_modules
+**/node_modules
+frontend/dist
+**/dist
+.vscode
+.idea
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+secrets.json
+credentials.json
+service-account*.json
+
+# Raw CSVs are retained in GitHub for reproducibility, but the runtime API
+# only needs the generated curated datasets and verified reports.
+data/raw
+data/interim

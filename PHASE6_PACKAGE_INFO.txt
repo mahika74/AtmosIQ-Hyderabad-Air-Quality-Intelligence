@@ -1,0 +1,16 @@
+AtmosIQ Phase 6 Package
+======================
+
+Phase 6 adds:
+- Pollution Event Intelligence: past-only robust anomaly screening and grouped investigation candidates.
+- Hyperlocal / Station Intelligence: same-timestamp four-station comparisons, pairwise associations, approximate distances, GeoJSON and coordinate provenance.
+- Self-Evaluating Forecast Intelligence: Phase 5 out-of-sample prediction evaluation, interval coverage review, monthly error slices and future feedback ledger template.
+
+The package includes Phases 1-6, the eight immutable OpenCity CSV source files, all Phase 2-5 code/tests, and the Phase 6 implementation/tests.
+
+Run from the project root:
+  RUN_PHASE6.bat
+
+The launcher recreates Phases 3-5 prerequisites before running Phase 6. It fails closed if a dependency, source checksum, regression test, upstream phase, forecast manifest or output hash check fails.
+
+Coordinate metadata is explicitly marked as external reference candidates and unverified with TSPCB. No spatial interpolation, public-health alert, causal attribution or production model promotion is performed.

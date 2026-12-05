@@ -1,0 +1,16 @@
+AtmosIQ GitHub + Render deployment preparation overlay
+
+Apply this overlay to the existing outer project folder:
+  AtmosIQ-Phase6-Intelligence
+
+Contents:
+- GitHub-safe .gitignore that tracks raw CSVs, curated Parquet data and reports
+- Docker context that includes processed/report data, while excluding raw CSVs from runtime image
+- Dockerfile that copies Phase 3-6 runtime data into the Render image
+- Render Blueprint for one Docker Web Service in Singapore
+- PowerShell preflight/staging script with source hash checks and secret/large-file checks
+- GitHub + Render release guide and CI workflow
+
+This is an overlay: it does not contain or replace the user's locally generated Phase 3-6 outputs.
+
+Public-repository variant: GitHub creation instructions use --public and include DATA_ATTRIBUTION.md.

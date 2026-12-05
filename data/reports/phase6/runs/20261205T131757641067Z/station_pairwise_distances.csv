@@ -1,0 +1,7 @@
+station_a,station_b,straight_line_distance_km,coordinate_status_a,coordinate_status_b,distance_method
+ECIL Kapra,IITH Kandi,48.466,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.
+ECIL Kapra,New Malakpet,12.564,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.
+ECIL Kapra,Zoo Park,18.179,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.
+IITH Kandi,New Malakpet,47.001,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.
+IITH Kandi,Zoo Park,43.344,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.
+New Malakpet,Zoo Park,6.558,external_reference_candidate_unverified,external_reference_candidate_unverified,Haversine great-circle approximation using external coordinate candidates; not road distance.

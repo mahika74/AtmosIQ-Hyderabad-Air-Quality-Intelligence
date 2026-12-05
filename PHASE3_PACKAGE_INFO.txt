@@ -1,0 +1,4 @@
+AtmosIQ Phase 3 Data Engineering — FINAL VERIFIED BUILD
+Includes the eight original user-supplied OpenCity CSV files and the Phase 2 review evidence.
+Run RUN_PHASE3.bat from this folder on Windows 10/11 with Python 3.11–3.13.
+The launcher validates backend imports, Parquet read/write support, original source checksums and automated tests before running the pipeline.

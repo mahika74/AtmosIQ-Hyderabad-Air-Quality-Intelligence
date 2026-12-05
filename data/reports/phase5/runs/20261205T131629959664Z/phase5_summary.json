@@ -1,0 +1,137 @@
+{
+  "phase": "phase5_pm25_forecasting",
+  "status": "completed_with_review_flags",
+  "run_id": "20261205T131629959664Z",
+  "generated_utc": "2026-12-05T13:16:29.959698+00:00",
+  "phase3_run_id": "20261205T131541609169Z",
+  "source_files_verified": 8,
+  "pollutant_observations": 280704,
+  "pm25_valid_observations_in_source": 229790,
+  "negative_pm25_values_excluded": 0,
+  "station_count": 4,
+  "stations": [
+    "ECIL Kapra",
+    "IITH Kandi",
+    "New Malakpet",
+    "Zoo Park"
+  ],
+  "horizons": [
+    "1h",
+    "3h",
+    "6h",
+    "12h",
+    "24h"
+  ],
+  "candidate_model": "HistGradientBoostingRegressor",
+  "candidate_models_trained": 20,
+  "baseline_models_compared": [
+    "persistence",
+    "rolling_1h_mean",
+    "seasonal_naive_24h"
+  ],
+  "split": {
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "method": "chronological_by_target_timestamp"
+  },
+  "prediction_interval_nominal_coverage": 0.9,
+  "feature_count": 46,
+  "historical_aqi_used_for_pm25_training": false,
+  "future_weather_measurements_used": false,
+  "missing_values_imputed_in_source_data": false,
+  "random_row_split_used": false,
+  "models_promoted_to_production": 0,
+  "test_skill_positive_station_horizons": 14,
+  "test_station_horizon_combinations": 20,
+  "prediction_interval_undercoverage_combinations": 11,
+  "prediction_interval_material_undercoverage_combinations_below_80_pct": 10,
+  "stations_with_material_interval_undercoverage": [
+    "IITH Kandi",
+    "New Malakpet"
+  ],
+  "charts": [
+    "test_mae_ecil_kapra.png",
+    "test_mae_iith_kandi.png",
+    "test_mae_new_malakpet.png",
+    "test_mae_zoo_park.png",
+    "example_test_forecast.png",
+    "permutation_feature_importance.png",
+    "test_residual_distribution.png",
+    "prediction_interval_coverage.png"
+  ],
+  "phase3_provenance": {
+    "phase3_run_id": "20261205T131541609169Z",
+    "phase3_status": "completed_with_review_flags",
+    "source_files_verified": 8,
+    "historical_rows": 79545,
+    "pollutant_rows": 280704,
+    "source_files": [
+      {
+        "source_file": "9c2add04-8e45-4186-b76f-f65d4feb237a.csv",
+        "size_bytes": 80903,
+        "sha256": "2f058b64281523e6c4a226d4d05c53177c7f7b6608bd6e771776e5077e55f5c4",
+        "md5": "b558e5c15157a893d0bb54a3ff175544"
+      },
+      {
+        "source_file": "hyd-ecil-kapra-tspcb-2024-25.csv",
+        "size_bytes": 13583666,
+        "sha256": "01761012807253d62e515f3fad86c312142ffbcee20d723456df793b324da7fe",
+        "md5": "6427f4efaa5663ad62d785a56efbd870"
+      },
+      {
+        "source_file": "e056874a-59d2-4385-80b7-8027af67f85f.csv",
+        "size_bytes": 80401,
+        "sha256": "f328df8fcc8db3dffd4ffffc61061e28bd4e9df1948b5beefd0f2a6ae6e5e5f2",
+        "md5": "eebff45d22f8d12b5aff99afd14fc8b0"
+      },
+      {
+        "source_file": "hyd-iith-kandi-tspcb-2024-25.csv",
+        "size_bytes": 12964138,
+        "sha256": "a6d0d6ae48e08d707285db3148bb2e3411776bd7ded9508d86c1ef441c88ce7f",
+        "md5": "919732a4a0bf6a71e2778106b577b0c9"
+      },
+      {
+        "source_file": "17b80ce4-26e7-4de3-8574-280539b826e6.csv",
+        "size_bytes": 79803,
+        "sha256": "75039f7f258d040c4524dd5fc783cc6674fdb455880369090f6afbaec528c7d9",
+        "md5": "cb7fbbf239b3679af93e7079e551cd80"
+      },
+      {
+        "source_file": "hyd-new-malakpet-tspcb-2024-25.csv",
+        "size_bytes": 13625375,
+        "sha256": "5941da6d2df233011b0fe73d69b5cad2e8818ac655a6f8fb7162d44bee5c6138",
+        "md5": "9641f316f072a6516168fc80bb9afafd"
+      },
+      {
+        "source_file": "778d4eed-44be-4fe5-8e0a-88a01247b062.csv",
+        "size_bytes": 272485,
+        "sha256": "1aa7dc32b90ead78d979116e190947e0500c00b67e1af1a3d7c1056bb770d322",
+        "md5": "69a4efa224551b94f22169a700aca6d6"
+      },
+      {
+        "source_file": "hyd-zoo-park-tspcb-2024-25.csv",
+        "size_bytes": 13172070,
+        "sha256": "b121da03f9df58b1a365d537e053a072f96f448e58687868ac58ca41fbf8e926",
+        "md5": "c816d272a9d83b72b05562b3e84722f2"
+      }
+    ],
+    "pollutant_parquet": {
+      "size_bytes": 8151073,
+      "sha256": "4675b8fa93f5335a3db81c83c91f046ba0ee14446dcf640820ba1fd3987155b7",
+      "md5": "8fce880e7b7aefd7afd73eadb14595de"
+    },
+    "historical_parquet": {
+      "size_bytes": 698922,
+      "sha256": "d3f3f9887460ba1c070d709427eac95ce56a43c9a706e74573ed743fe6a0d3c4",
+      "md5": "f54cfbf95db6101fff8bc4c35955f628"
+    }
+  },
+  "software": {
+    "python": "3.13.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  }
+}

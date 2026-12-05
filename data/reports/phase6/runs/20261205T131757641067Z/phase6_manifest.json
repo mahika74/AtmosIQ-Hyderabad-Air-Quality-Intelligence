@@ -1,0 +1,119 @@
+{
+  "run_id": "20261205T131757641067Z",
+  "status": "verified",
+  "output_count": 22,
+  "phase3_run_id": "20261205T131541609169Z",
+  "phase5_run_id": "20261205T131629959664Z",
+  "outputs": [
+    {
+      "path": "anomaly_observations.csv",
+      "bytes": 3359671,
+      "sha256": "55a3e517eb003a5b0a8e74e3ee4fde751b909a738ec40baf3e34fe2c9b946d42"
+    },
+    {
+      "path": "anomaly_summary_by_station_pollutant.csv",
+      "bytes": 273,
+      "sha256": "620c3201e8d3b07db720540529c485d2723e98fe38dca1aa8f99bf065454657b"
+    },
+    {
+      "path": "charts/anomaly_observation_counts.png",
+      "bytes": 44380,
+      "sha256": "c4a10c4eba096dbb0556751008ab0e6c58ad3c9fcddf306214e956f057bb3995"
+    },
+    {
+      "path": "charts/event_candidate_counts.png",
+      "bytes": 41694,
+      "sha256": "c690b7b4594475846d6efc3e5e86184b8553f7fa5407ac0f7c9b285dc96b57af"
+    },
+    {
+      "path": "charts/forecast_interval_coverage_review.png",
+      "bytes": 47158,
+      "sha256": "3d033dedfabf21036cee54824b586425e99fb9e514e64a4be3ff9f8841f239a5"
+    },
+    {
+      "path": "charts/forecast_monthly_error_review.png",
+      "bytes": 96023,
+      "sha256": "b2e45f0bfc8818f1ab54c8883a7b54db4ac3b4e427fc389814d3809c17e9f78d"
+    },
+    {
+      "path": "charts/station_reference_locations.png",
+      "bytes": 43302,
+      "sha256": "bfa1079b4c87415514c65334f587eb401e543d61f39923080c0d6ae75021d544"
+    },
+    {
+      "path": "forecast_error_drift_review.csv",
+      "bytes": 13710,
+      "sha256": "0393a657b792c733d6c46210ab23ab003db3352e5ab3a0886a664d2b4fe31074"
+    },
+    {
+      "path": "forecast_feedback_template.csv",
+      "bytes": 228,
+      "sha256": "2345319ae18b738f223f940163ee155c44990df8bdddc1f8ee91c9163a9c2ea5"
+    },
+    {
+      "path": "forecast_interval_calibration_review.csv",
+      "bytes": 1692,
+      "sha256": "4d10dce913e4bc6c080658a7c84b821c97dba35dbb4d1009bc4c83844cfd7e9e"
+    },
+    {
+      "path": "forecast_performance_by_concentration_band.csv",
+      "bytes": 14838,
+      "sha256": "1b488130b642bc3d5b2e2899d5703a785dfc7ce2c4b39d4b7ed727dac002d157"
+    },
+    {
+      "path": "forecast_performance_by_month.csv",
+      "bytes": 12056,
+      "sha256": "09977853be92f6b7ff629b57215c3bc3f1c9a7c0d05359feacf9f06661d9dffb"
+    },
+    {
+      "path": "forecast_performance_by_station_horizon.csv",
+      "bytes": 4690,
+      "sha256": "21ff4e8d6686c342937d99de3f2603a92093e70b1c1c26f8e345b0abe11d2b6d"
+    },
+    {
+      "path": "PHASE6_INTELLIGENCE_REPORT.md",
+      "bytes": 7490,
+      "sha256": "5a3ae7db0805e24acc3f11005ca84280a1db57791de4f3ad178583fc3ac56f2a"
+    },
+    {
+      "path": "phase6_summary.json",
+      "bytes": 3214,
+      "sha256": "6e3beb7b460ed56c603090c9d17eddbefd1523905cb3ba1d3c2f20626b9d6997"
+    },
+    {
+      "path": "pollution_event_candidates.csv",
+      "bytes": 557741,
+      "sha256": "2ad3602d0e74944afd3030282222725f08beff58eaa86b627b38bbf279ebfa27"
+    },
+    {
+      "path": "same_timestamp_monthly_station_comparison.csv",
+      "bytes": 33535,
+      "sha256": "ab521fb9dc45f4c6dc07930950d4115d979be66800ef37f85c857c67466ec78d"
+    },
+    {
+      "path": "station_coordinate_provenance.json",
+      "bytes": 2338,
+      "sha256": "e2c0342e31f79b6bd44244eaf23b01fa8807948cdabef313d7958b01268a9a59"
+    },
+    {
+      "path": "station_hyperlocal_summary.csv",
+      "bytes": 2282,
+      "sha256": "3a93703b6070c4e10496bb9a383b418620cbf96db3f5d0adf3bc27183dbceeb2"
+    },
+    {
+      "path": "station_locations.geojson",
+      "bytes": 2985,
+      "sha256": "0eaefcc5166f224d64f327bd13939707756e82b221696fbc5f570a5489df8261"
+    },
+    {
+      "path": "station_pairwise_associations.csv",
+      "bytes": 2182,
+      "sha256": "a9afd9727373b604ec1416a8970722d9e43131f6115711bc777a9652584a81b1"
+    },
+    {
+      "path": "station_pairwise_distances.csv",
+      "bytes": 1326,
+      "sha256": "64ed98da8c0b4a68037c030c9df7f32d61f5b17965225e76523095152613988f"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "station": "ECIL Kapra",
+    "historical_file": "9c2add04-8e45-4186-b76f-f65d4feb237a.csv",
+    "historical_resource_id": "59c39101-c9de-4a75-90d8-2eac2be2609b",
+    "new_file": "hyd-ecil-kapra-tspcb-2024-25.csv",
+    "new_resource_id": "0dbb78ca-8aba-43f9-b328-2be021693aff",
+    "station_id": "site_5596",
+    "historical_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/59c39101-c9de-4a75-90d8-2eac2be2609b",
+    "new_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/0dbb78ca-8aba-43f9-b328-2be021693aff",
+    "timezone_historical": "unresolved",
+    "timezone_new": "UTC"
+  },
+  {
+    "station": "IITH Kandi",
+    "historical_file": "e056874a-59d2-4385-80b7-8027af67f85f.csv",
+    "historical_resource_id": "3099e1db-6f06-4f7a-ac26-b18a9ac09190",
+    "new_file": "hyd-iith-kandi-tspcb-2024-25.csv",
+    "new_resource_id": "054a52fa-2552-438e-baab-8d9b22fed81b",
+    "station_id": "site_5597",
+    "historical_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/3099e1db-6f06-4f7a-ac26-b18a9ac09190",
+    "new_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/054a52fa-2552-438e-baab-8d9b22fed81b",
+    "timezone_historical": "unresolved",
+    "timezone_new": "UTC"
+  },
+  {
+    "station": "New Malakpet",
+    "historical_file": "17b80ce4-26e7-4de3-8574-280539b826e6.csv",
+    "historical_resource_id": "64ae1a4e-3490-46a9-ac6c-ee45365712d3",
+    "new_file": "hyd-new-malakpet-tspcb-2024-25.csv",
+    "new_resource_id": "7845cc11-d201-4d2e-abb1-709e17fac038",
+    "station_id": "site_5595",
+    "historical_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/64ae1a4e-3490-46a9-ac6c-ee45365712d3",
+    "new_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/7845cc11-d201-4d2e-abb1-709e17fac038",
+    "timezone_historical": "unresolved",
+    "timezone_new": "UTC"
+  },
+  {
+    "station": "Zoo Park",
+    "historical_file": "778d4eed-44be-4fe5-8e0a-88a01247b062.csv",
+    "historical_resource_id": "5677201c-73e1-497d-bde4-15bb73fc917e",
+    "new_file": "hyd-zoo-park-tspcb-2024-25.csv",
+    "new_resource_id": "aaeed9d4-5769-4641-b94f-cc73bcbcd6a9",
+    "station_id": "site_298",
+    "historical_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/5677201c-73e1-497d-bde4-15bb73fc917e",
+    "new_url": "https://data.opencity.in/dataset/hyderabad-hourly-air-quality-reports/resource/aaeed9d4-5769-4641-b94f-cc73bcbcd6a9",
+    "timezone_historical": "unresolved",
+    "timezone_new": "UTC"
+  }
+]

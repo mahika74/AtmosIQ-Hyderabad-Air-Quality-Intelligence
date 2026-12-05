@@ -1,0 +1,97 @@
+{
+  "phase": "phase6_original_intelligence",
+  "status": "completed_with_review_flags",
+  "run_id": "20261205T131757641067Z",
+  "generated_utc": "2026-12-05T13:17:57.641100+00:00",
+  "phase3_run_id": "20261205T131541609169Z",
+  "phase5_run_id": "20261205T131629959664Z",
+  "source_files_verified": 8,
+  "pollutant_observations": 280704,
+  "station_count": 4,
+  "anomaly_observation_count": 15260,
+  "event_candidate_count": 1642,
+  "forecast_prediction_rows_evaluated": 177610,
+  "forecast_combinations_evaluated": 20,
+  "forecast_intervals_below_nominal_90_pct": 11,
+  "forecast_intervals_below_80_pct": 10,
+  "coordinate_status": "external_reference_candidates_unverified",
+  "spatial_interpolation_performed": false,
+  "causal_attribution_performed": false,
+  "missing_values_imputed": false,
+  "historical_aqi_used_as_pm25": false,
+  "models_trained_in_phase6": false,
+  "model_promotions": 0,
+  "anomaly_parameters": {
+    "baseline_window_days": 7,
+    "minimum_history_hours": 24,
+    "robust_score_threshold": 3.5,
+    "minimum_increase_ug_m3": {
+      "pm25_ug_m3": 5.0,
+      "pm10_ug_m3": 10.0
+    },
+    "interpretation": "Review signal only; not a regulatory/health threshold."
+  },
+  "coordinate_sources": [
+    {
+      "station": "ECIL Kapra",
+      "url": "https://oaq.pages.dev/s/cpcb/5596/",
+      "status": "external_reference_candidate_unverified"
+    },
+    {
+      "station": "IITH Kandi",
+      "url": "https://oaq.pages.dev/s/cpcb/5597/",
+      "status": "external_reference_candidate_unverified"
+    },
+    {
+      "station": "New Malakpet",
+      "url": "https://oaq.pages.dev/s/cpcb/5595/",
+      "status": "external_reference_candidate_unverified"
+    },
+    {
+      "station": "Zoo Park",
+      "url": "https://acp.copernicus.org/articles/25/7071/2025/acp-25-7071-2025-supplement.pdf",
+      "status": "external_reference_candidate_unverified"
+    }
+  ],
+  "input_preflight": {
+    "pollutant_observations": 280704,
+    "station_count": 4,
+    "rows_by_station": {
+      "ECIL Kapra": 70176,
+      "IITH Kandi": 70176,
+      "New Malakpet": 70176,
+      "Zoo Park": 70176
+    },
+    "forecast_test_predictions": 177610,
+    "coordinate_statuses": [
+      "external_reference_candidate_unverified"
+    ]
+  },
+  "charts": [
+    "anomaly_observation_counts.png",
+    "station_reference_locations.png",
+    "forecast_monthly_error_review.png",
+    "forecast_interval_coverage_review.png",
+    "event_candidate_counts.png"
+  ],
+  "tables": [
+    "anomaly_observations.csv",
+    "pollution_event_candidates.csv",
+    "anomaly_summary_by_station_pollutant.csv",
+    "station_hyperlocal_summary.csv",
+    "same_timestamp_monthly_station_comparison.csv",
+    "station_pairwise_associations.csv",
+    "station_pairwise_distances.csv",
+    "forecast_performance_by_station_horizon.csv",
+    "forecast_performance_by_month.csv",
+    "forecast_performance_by_concentration_band.csv",
+    "forecast_error_drift_review.csv",
+    "forecast_interval_calibration_review.csv",
+    "forecast_feedback_template.csv"
+  ],
+  "software": {
+    "python": "3.13.7",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

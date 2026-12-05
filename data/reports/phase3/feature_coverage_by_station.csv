@@ -1,0 +1,97 @@
+station,feature,unit,description,valid_count,missing_count,coverage_pct,empty_for_entire_station_file
+ECIL Kapra,pm25_ug_m3,µg/m³,Fine particulate matter (PM2.5),58454,11722,83.3,False
+ECIL Kapra,pm10_ug_m3,µg/m³,Particulate matter (PM10),58237,11939,82.99,False
+ECIL Kapra,no_ug_m3,µg/m³,Nitric oxide,62280,7896,88.75,False
+ECIL Kapra,no2_ug_m3,µg/m³,Nitrogen dioxide,62369,7807,88.88,False
+ECIL Kapra,nox_ppb,ppb,Nitrogen oxides as reported by source,52238,17938,74.44,False
+ECIL Kapra,nh3_ug_m3,µg/m³,Ammonia,62089,8087,88.48,False
+ECIL Kapra,so2_ug_m3,µg/m³,Sulphur dioxide,52421,17755,74.7,False
+ECIL Kapra,co_mg_m3,mg/m³,Carbon monoxide,62256,7920,88.71,False
+ECIL Kapra,ozone_ug_m3,µg/m³,Ozone,62257,7919,88.72,False
+ECIL Kapra,benzene_ug_m3,µg/m³,Benzene,62685,7491,89.33,False
+ECIL Kapra,toluene_ug_m3,µg/m³,Toluene,62652,7524,89.28,False
+ECIL Kapra,xylene_ug_m3,µg/m³,Xylene,0,70176,0.0,True
+ECIL Kapra,o_xylene_ug_m3,µg/m³,o-Xylene,0,70176,0.0,True
+ECIL Kapra,ethylbenzene_ug_m3,µg/m³,Ethylbenzene,62638,7538,89.26,False
+ECIL Kapra,mp_xylene_ug_m3,µg/m³,"m,p-Xylene",62669,7507,89.3,False
+ECIL Kapra,air_temperature_c,°C,Ambient temperature,62791,7385,89.48,False
+ECIL Kapra,relative_humidity_pct,%,Relative humidity,62758,7418,89.43,False
+ECIL Kapra,wind_speed_m_s,m/s,Wind speed,62810,7366,89.5,False
+ECIL Kapra,wind_direction_deg,degrees,Wind direction,62795,7381,89.48,False
+ECIL Kapra,rainfall_mm,mm,Rainfall,62767,7409,89.44,False
+ECIL Kapra,total_rainfall_mm,mm,Total rainfall as reported,70176,0,100.0,False
+ECIL Kapra,solar_radiation_w_m2,W/m²,Solar radiation,62781,7395,89.46,False
+ECIL Kapra,barometric_pressure_mmhg,mmHg,Barometric pressure,0,70176,0.0,True
+ECIL Kapra,vertical_wind_speed_m_s,m/s,Vertical wind speed,0,70176,0.0,True
+IITH Kandi,pm25_ug_m3,µg/m³,Fine particulate matter (PM2.5),48516,21660,69.13,False
+IITH Kandi,pm10_ug_m3,µg/m³,Particulate matter (PM10),48365,21811,68.92,False
+IITH Kandi,no_ug_m3,µg/m³,Nitric oxide,51321,18855,73.13,False
+IITH Kandi,no2_ug_m3,µg/m³,Nitrogen dioxide,51493,18683,73.38,False
+IITH Kandi,nox_ppb,ppb,Nitrogen oxides as reported by source,50552,19624,72.04,False
+IITH Kandi,nh3_ug_m3,µg/m³,Ammonia,51692,18484,73.66,False
+IITH Kandi,so2_ug_m3,µg/m³,Sulphur dioxide,50294,19882,71.67,False
+IITH Kandi,co_mg_m3,mg/m³,Carbon monoxide,48312,21864,68.84,False
+IITH Kandi,ozone_ug_m3,µg/m³,Ozone,51028,19148,72.71,False
+IITH Kandi,benzene_ug_m3,µg/m³,Benzene,51898,18278,73.95,False
+IITH Kandi,toluene_ug_m3,µg/m³,Toluene,51387,18789,73.23,False
+IITH Kandi,xylene_ug_m3,µg/m³,Xylene,47873,22303,68.22,False
+IITH Kandi,o_xylene_ug_m3,µg/m³,o-Xylene,0,70176,0.0,True
+IITH Kandi,ethylbenzene_ug_m3,µg/m³,Ethylbenzene,51225,18951,73.0,False
+IITH Kandi,mp_xylene_ug_m3,µg/m³,"m,p-Xylene",47762,22414,68.06,False
+IITH Kandi,air_temperature_c,°C,Ambient temperature,49702,20474,70.82,False
+IITH Kandi,relative_humidity_pct,%,Relative humidity,50256,19920,71.61,False
+IITH Kandi,wind_speed_m_s,m/s,Wind speed,51429,18747,73.29,False
+IITH Kandi,wind_direction_deg,degrees,Wind direction,51404,18772,73.25,False
+IITH Kandi,rainfall_mm,mm,Rainfall,51528,18648,73.43,False
+IITH Kandi,total_rainfall_mm,mm,Total rainfall as reported,70176,0,100.0,False
+IITH Kandi,solar_radiation_w_m2,W/m²,Solar radiation,48707,21469,69.41,False
+IITH Kandi,barometric_pressure_mmhg,mmHg,Barometric pressure,0,70176,0.0,True
+IITH Kandi,vertical_wind_speed_m_s,m/s,Vertical wind speed,0,70176,0.0,True
+New Malakpet,pm25_ug_m3,µg/m³,Fine particulate matter (PM2.5),59606,10570,84.94,False
+New Malakpet,pm10_ug_m3,µg/m³,Particulate matter (PM10),59466,10710,84.74,False
+New Malakpet,no_ug_m3,µg/m³,Nitric oxide,63736,6440,90.82,False
+New Malakpet,no2_ug_m3,µg/m³,Nitrogen dioxide,63700,6476,90.77,False
+New Malakpet,nox_ppb,ppb,Nitrogen oxides as reported by source,63721,6455,90.8,False
+New Malakpet,nh3_ug_m3,µg/m³,Ammonia,63739,6437,90.83,False
+New Malakpet,so2_ug_m3,µg/m³,Sulphur dioxide,62839,7337,89.54,False
+New Malakpet,co_mg_m3,mg/m³,Carbon monoxide,63291,6885,90.19,False
+New Malakpet,ozone_ug_m3,µg/m³,Ozone,64448,5728,91.84,False
+New Malakpet,benzene_ug_m3,µg/m³,Benzene,62258,7918,88.72,False
+New Malakpet,toluene_ug_m3,µg/m³,Toluene,62258,7918,88.72,False
+New Malakpet,xylene_ug_m3,µg/m³,Xylene,0,70176,0.0,True
+New Malakpet,o_xylene_ug_m3,µg/m³,o-Xylene,0,70176,0.0,True
+New Malakpet,ethylbenzene_ug_m3,µg/m³,Ethylbenzene,61933,8243,88.25,False
+New Malakpet,mp_xylene_ug_m3,µg/m³,"m,p-Xylene",61906,8270,88.22,False
+New Malakpet,air_temperature_c,°C,Ambient temperature,0,70176,0.0,True
+New Malakpet,relative_humidity_pct,%,Relative humidity,64579,5597,92.02,False
+New Malakpet,wind_speed_m_s,m/s,Wind speed,64233,5943,91.53,False
+New Malakpet,wind_direction_deg,degrees,Wind direction,64501,5675,91.91,False
+New Malakpet,rainfall_mm,mm,Rainfall,64455,5721,91.85,False
+New Malakpet,total_rainfall_mm,mm,Total rainfall as reported,70176,0,100.0,False
+New Malakpet,solar_radiation_w_m2,W/m²,Solar radiation,64579,5597,92.02,False
+New Malakpet,barometric_pressure_mmhg,mmHg,Barometric pressure,0,70176,0.0,True
+New Malakpet,vertical_wind_speed_m_s,m/s,Vertical wind speed,0,70176,0.0,True
+Zoo Park,pm25_ug_m3,µg/m³,Fine particulate matter (PM2.5),63214,6962,90.08,False
+Zoo Park,pm10_ug_m3,µg/m³,Particulate matter (PM10),62843,7333,89.55,False
+Zoo Park,no_ug_m3,µg/m³,Nitric oxide,64608,5568,92.07,False
+Zoo Park,no2_ug_m3,µg/m³,Nitrogen dioxide,65169,5007,92.87,False
+Zoo Park,nox_ppb,ppb,Nitrogen oxides as reported by source,65244,4932,92.97,False
+Zoo Park,nh3_ug_m3,µg/m³,Ammonia,64174,6002,91.45,False
+Zoo Park,so2_ug_m3,µg/m³,Sulphur dioxide,62523,7653,89.09,False
+Zoo Park,co_mg_m3,mg/m³,Carbon monoxide,65605,4571,93.49,False
+Zoo Park,ozone_ug_m3,µg/m³,Ozone,64891,5285,92.47,False
+Zoo Park,benzene_ug_m3,µg/m³,Benzene,67843,2333,96.68,False
+Zoo Park,toluene_ug_m3,µg/m³,Toluene,67837,2339,96.67,False
+Zoo Park,xylene_ug_m3,µg/m³,Xylene,67844,2332,96.68,False
+Zoo Park,o_xylene_ug_m3,µg/m³,o-Xylene,0,70176,0.0,True
+Zoo Park,ethylbenzene_ug_m3,µg/m³,Ethylbenzene,0,70176,0.0,True
+Zoo Park,mp_xylene_ug_m3,µg/m³,"m,p-Xylene",0,70176,0.0,True
+Zoo Park,air_temperature_c,°C,Ambient temperature,65261,4915,93.0,False
+Zoo Park,relative_humidity_pct,%,Relative humidity,65326,4850,93.09,False
+Zoo Park,wind_speed_m_s,m/s,Wind speed,65344,4832,93.11,False
+Zoo Park,wind_direction_deg,degrees,Wind direction,65206,4970,92.92,False
+Zoo Park,rainfall_mm,mm,Rainfall,67594,2582,96.32,False
+Zoo Park,total_rainfall_mm,mm,Total rainfall as reported,70176,0,100.0,False
+Zoo Park,solar_radiation_w_m2,W/m²,Solar radiation,65434,4742,93.24,False
+Zoo Park,barometric_pressure_mmhg,mmHg,Barometric pressure,65384,4792,93.17,False
+Zoo Park,vertical_wind_speed_m_s,m/s,Vertical wind speed,48734,21442,69.45,False

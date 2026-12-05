@@ -1,0 +1,9 @@
+station,feature,valid_measurements,integer_value_pct,adjacent_repeat_pct,interpretation
+ECIL Kapra,pm25_ug_m3,58454,1.044,51.637,measurement-resolution diagnostic only; repeated values are not automatically errors
+ECIL Kapra,pm10_ug_m3,58237,0.948,49.97,measurement-resolution diagnostic only; repeated values are not automatically errors
+IITH Kandi,pm25_ug_m3,48516,1.175,47.778,measurement-resolution diagnostic only; repeated values are not automatically errors
+IITH Kandi,pm10_ug_m3,48365,1.11,50.809,measurement-resolution diagnostic only; repeated values are not automatically errors
+New Malakpet,pm25_ug_m3,59606,1.132,49.107,measurement-resolution diagnostic only; repeated values are not automatically errors
+New Malakpet,pm10_ug_m3,59466,1.105,49.837,measurement-resolution diagnostic only; repeated values are not automatically errors
+Zoo Park,pm25_ug_m3,63214,100.0,77.334,measurement-resolution diagnostic only; repeated values are not automatically errors
+Zoo Park,pm10_ug_m3,62843,100.0,76.708,measurement-resolution diagnostic only; repeated values are not automatically errors

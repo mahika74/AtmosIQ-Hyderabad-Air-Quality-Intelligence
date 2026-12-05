@@ -1,0 +1,35 @@
+{
+  "phase": "phase3_data_engineering",
+  "run_id": "20261205T131541609169Z",
+  "status": "completed_with_review_flags",
+  "run_utc": "2026-12-05T13:15:41.814869+00:00",
+  "python_version": "3.13.7",
+  "pandas_version": "3.1.2",
+  "source_files_verified": 8,
+  "historical_aqi_observations": 79545,
+  "pollutant_observations": 280704,
+  "pm25_valid_observations": 229790,
+  "pm10_valid_observations": 228911,
+  "invalid_timestamp_rows_quarantined": 0,
+  "historical_parse_issues": 0,
+  "timestamp_grids_identical_across_stations": true,
+  "raw_files_modified": false,
+  "imputation_performed": false,
+  "resampling_performed": false,
+  "station_averaging_performed": false,
+  "historical_timezone": "unresolved",
+  "modern_timestamp_timezone": "UTC",
+  "models_trained": false,
+  "parquet_outputs": {
+    "data/processed/historical_aqi/hourly_aqi.parquet": {
+      "rows": 79545,
+      "columns": 17,
+      "bytes": 698922
+    },
+    "data/processed/pollutant_observations/pollutant_observations.parquet": {
+      "rows": 280704,
+      "columns": 46,
+      "bytes": 8151073
+    }
+  }
+}

@@ -1,0 +1,13 @@
+pollutant,station_a,station_b,paired_same_timestamp_n,pearson_r,spearman_rho,interpretation
+PM2.5,ECIL Kapra,IITH Kandi,41035,0.012534854513394035,-0.000981727712087791,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM2.5,ECIL Kapra,New Malakpet,50229,0.1447107752080664,0.057808063333645944,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM2.5,ECIL Kapra,Zoo Park,53960,0.06874383772028318,0.10370427209329312,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM2.5,IITH Kandi,New Malakpet,41031,0.24809387263369448,0.3387052134435576,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM2.5,IITH Kandi,Zoo Park,44486,0.3839440630139493,0.4347445709815072,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM2.5,New Malakpet,Zoo Park,54434,0.22391265941279762,0.28008343977650846,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,ECIL Kapra,IITH Kandi,40736,0.12008595675831933,0.1804250993564959,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,ECIL Kapra,New Malakpet,49872,0.29917588721004607,0.120557393869685,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,ECIL Kapra,Zoo Park,53452,0.1358329705710626,0.19302509094514567,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,IITH Kandi,New Malakpet,40772,0.10066080764534016,0.13967360548226287,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,IITH Kandi,Zoo Park,43898,0.2744501710727846,0.32927091376330303,Same-time co-movement only; not sensor agreement or proof either station represents the other area.
+PM10,New Malakpet,Zoo Park,53859,0.09776984236362865,0.06694243191371876,Same-time co-movement only; not sensor agreement or proof either station represents the other area.

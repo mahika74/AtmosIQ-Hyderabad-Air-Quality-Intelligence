@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: atmosiq-hyderabad
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: ATMOSIQ_ENV
+        value: production

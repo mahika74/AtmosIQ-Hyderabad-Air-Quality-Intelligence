@@ -1,0 +1,44 @@
+dataset,field,unit,meaning,handling
+historical_aqi,timestamp,timezone-naive datetime,Hour reconstructed from source year/month/day/hour grid,Timezone unresolved; do not label IST or UTC.
+historical_aqi,aqi,index_points,AQI value reported by historical source,Not PM2.5 concentration; kept as separate target.
+pollutant_observations,timestamp_utc,UTC timestamp,Source timestamp with explicit +0000 offset,Preserved as UTC-aware timestamp.
+pollutant_observations,pm25_ug_m3,µg/m³,Fine particulate matter (PM2.5),Copied from source column 'PM2.5 (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,pm10_ug_m3,µg/m³,Particulate matter (PM10),Copied from source column 'PM10 (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,no_ug_m3,µg/m³,Nitric oxide,Copied from source column 'NO (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,no2_ug_m3,µg/m³,Nitrogen dioxide,Copied from source column 'NO2 (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,nox_ppb,ppb,Nitrogen oxides as reported by source,Copied from source column 'NOx (ppb)'; no unit conversion or imputation.
+pollutant_observations,nh3_ug_m3,µg/m³,Ammonia,Copied from source column 'NH3 (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,so2_ug_m3,µg/m³,Sulphur dioxide,Copied from source column 'SO2 (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,co_mg_m3,mg/m³,Carbon monoxide,Copied from source column 'CO (mg/m³)'; no unit conversion or imputation.
+pollutant_observations,ozone_ug_m3,µg/m³,Ozone,Copied from source column 'Ozone (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,benzene_ug_m3,µg/m³,Benzene,Copied from source column 'Benzene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,toluene_ug_m3,µg/m³,Toluene,Copied from source column 'Toluene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,xylene_ug_m3,µg/m³,Xylene,Copied from source column 'Xylene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,o_xylene_ug_m3,µg/m³,o-Xylene,Copied from source column 'O Xylene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,ethylbenzene_ug_m3,µg/m³,Ethylbenzene,Copied from source column 'Eth-Benzene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,mp_xylene_ug_m3,µg/m³,"m,p-Xylene",Copied from source column 'MP-Xylene (µg/m³)'; no unit conversion or imputation.
+pollutant_observations,air_temperature_c,°C,Ambient temperature,Copied from source column 'AT (°C)'; no unit conversion or imputation.
+pollutant_observations,relative_humidity_pct,%,Relative humidity,Copied from source column 'RH (%)'; no unit conversion or imputation.
+pollutant_observations,wind_speed_m_s,m/s,Wind speed,Copied from source column 'WS (m/s)'; no unit conversion or imputation.
+pollutant_observations,wind_direction_deg,degrees,Wind direction,Copied from source column 'WD (deg)'; no unit conversion or imputation.
+pollutant_observations,rainfall_mm,mm,Rainfall,Copied from source column 'RF (mm)'; no unit conversion or imputation.
+pollutant_observations,total_rainfall_mm,mm,Total rainfall as reported,Copied from source column 'TOT-RF (mm)'; no unit conversion or imputation.
+pollutant_observations,solar_radiation_w_m2,W/m²,Solar radiation,Copied from source column 'SR (W/mt2)'; no unit conversion or imputation.
+pollutant_observations,barometric_pressure_mmhg,mmHg,Barometric pressure,Copied from source column 'BP (mmHg)'; no unit conversion or imputation.
+pollutant_observations,vertical_wind_speed_m_s,m/s,Vertical wind speed,Copied from source column 'VWS (m/s)'; no unit conversion or imputation.
+both,station_id,identifier,"Source station ID; text, not numeric.",Preserved in curated data.
+both,station_name,text,Canonical station label mapped through bundled resource registry.,Preserved in curated data.
+both,quality_flags,semicolon-separated flags,Review signals only; they never delete or alter measurements.,Preserved in curated data.
+both,source_file,filename,Original raw CSV provenance.,Preserved in curated data.
+both,source_resource_id,OpenCity resource UUID,Source provenance identifier.,Preserved in curated data.
+both,source_station_name,text,Station name as written in the pollutant source CSV.,Preserved in curated data.
+both,source_row_number,integer,One-based physical CSV line number including the header line.,Preserved in curated data.
+both,timestamp_timezone_status,text,Modern rows retain explicit UTC offset; historical rows state timezone unresolved.,Preserved in curated data.
+both,is_duplicate_timestamp,boolean,Duplicate timestamp key review marker; duplicates block pipeline output.,Preserved in curated data.
+both,pm25_missing,boolean,PM2.5 source value is null; no imputation is applied.,Preserved in curated data.
+both,pm10_missing,boolean,PM10 source value is null; no imputation is applied.,Preserved in curated data.
+both,pm25_upper_tail_review,boolean,Value exceeds station-specific 99.9th percentile; review only.,Preserved in curated data.
+both,pm10_upper_tail_review,boolean,Value exceeds station-specific 99.9th percentile; review only.,Preserved in curated data.
+both,pm25_gt_pm10_review,boolean,PM2.5 exceeds PM10; review only.,Preserved in curated data.
+both,pm25_negative_review,boolean,Negative PM2.5 source value; review only.,Preserved in curated data.
+both,pm10_negative_review,boolean,Negative PM10 source value; review only.,Preserved in curated data.

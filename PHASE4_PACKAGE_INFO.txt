@@ -1,0 +1,5 @@
+AtmosIQ — Phase 4 Exploratory Data Analysis — COMPLETE PACKAGE
+Includes Phase 1 foundation, Phase 2 audit tooling/evidence, Phase 3 source data engineering, and Phase 4 EDA implementation.
+Eight original OpenCity CSV files are included unchanged.
+Run RUN_PHASE4.bat from the project root on Windows 10/11 with Python 3.11–3.13.
+The launcher rebuilds the verified Phase 3 Parquet inputs, runs tests in separate processes, creates Phase 4 analysis reports/charts and verifies output hashes.

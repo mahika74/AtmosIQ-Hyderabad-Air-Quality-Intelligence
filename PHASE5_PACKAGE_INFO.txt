@@ -1,0 +1,9 @@
+AtmosIQ — Phase 5 Machine Learning — Complete Package
+
+Includes Phases 1-4, all eight original Hyderabad OpenCity CSVs, the Phase 3 data engineering pipeline, Phase 4 EDA, Phase 5 PM2.5 forecasting, tests, reports and Windows launchers.
+
+Phase 5 trains 20 direct station/horizon HistGradientBoostingRegressor candidates (4 stations x 5 horizons), evaluates them against persistence, rolling one-hour mean and previous-day seasonal-naive baselines, uses a chronological 70/15/15 train/validation/test split, and calibrates nominal 90% split-conformal intervals from validation residuals.
+
+Run RUN_PHASE5.bat from the project root on Windows 10/11 with Python 3.11-3.13. It installs pinned dependencies, runs Phase 2-5 tests in separate processes, rebuilds Phase 3 Parquet data, reruns and verifies Phase 4, trains Phase 5 models, and verifies every Phase 5 output hash.
+
+Historical AQI remains separate from PM2.5 forecasting. No future weather observations, random row split, imputation of source data, causal claims, spatial inference or production model promotion are performed.

@@ -1,0 +1,14 @@
+# Python 3.11-3.13; versions align with the verified Phase 4 Windows environment.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==24.0.0
+pytest==8.4.2
+httpx==0.29.0
+matplotlib==3.10.8
+tzdata==2026.6
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3

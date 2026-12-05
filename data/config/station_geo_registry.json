@@ -1,0 +1,48 @@
+{
+  "city": "Hyderabad",
+  "state": "Telangana",
+  "country": "India",
+  "coordinate_policy": "External reference candidates only. Confirm against TSPCB/CPCB station records before public operational use. Coordinates locate the monitoring station, not pollution at every nearby point. No interpolation is permitted in Phase 6.",
+  "stations": [
+    {
+      "station": "ECIL Kapra",
+      "station_id": "site_5596",
+      "latitude": 17.4704,
+      "longitude": 78.5670,
+      "coordinate_status": "external_reference_candidate_unverified",
+      "coordinate_source": "OAQ Data Broker station metadata (CPCB station 5596)",
+      "coordinate_source_url": "https://oaq.pages.dev/s/cpcb/5596/",
+      "notes": "Rounded to 4 decimal places in the public station metadata listing; confirm exact pin with TSPCB."
+    },
+    {
+      "station": "IITH Kandi",
+      "station_id": "site_5597",
+      "latitude": 17.5857,
+      "longitude": 78.1262,
+      "coordinate_status": "external_reference_candidate_unverified",
+      "coordinate_source": "OAQ Data Broker station metadata (CPCB station 5597)",
+      "coordinate_source_url": "https://oaq.pages.dev/s/cpcb/5597/",
+      "notes": "Rounded to 4 decimal places in the public station metadata listing; confirm exact pin with TSPCB."
+    },
+    {
+      "station": "New Malakpet",
+      "station_id": "site_5595",
+      "latitude": 17.3721,
+      "longitude": 78.5086,
+      "coordinate_status": "external_reference_candidate_unverified",
+      "coordinate_source": "OAQ Data Broker station metadata (CPCB station 5595)",
+      "coordinate_source_url": "https://oaq.pages.dev/s/cpcb/5595/",
+      "notes": "Rounded to 4 decimal places in the public station metadata listing; confirm exact pin with TSPCB."
+    },
+    {
+      "station": "Zoo Park",
+      "station_id": "site_298",
+      "latitude": 17.349694,
+      "longitude": 78.451437,
+      "coordinate_status": "external_reference_candidate_unverified",
+      "coordinate_source": "Atmospheric Chemistry and Physics 2025 supplementary station table (TG006)",
+      "coordinate_source_url": "https://acp.copernicus.org/articles/25/7071/2025/acp-25-7071-2025-supplement.pdf",
+      "notes": "Supplementary station table reports TG006 Zoo Park coordinates; confirm exact pin with TSPCB."
+    }
+  ]
+}
