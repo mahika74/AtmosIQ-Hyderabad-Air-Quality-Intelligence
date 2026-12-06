@@ -1,3 +1,6 @@
+@'
 * text=auto
 *.bat text eol=crlf
 data/raw/opencity/*.csv -text
+data/reports/**/*.csv -text
+'@ | Set-Content -LiteralPath ".gitattributes" -Encoding ascii
