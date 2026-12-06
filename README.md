@@ -58,6 +58,12 @@ The repository includes a Render Blueprint (`render.yaml`) and a multi-stage Doc
 3. Create a new Blueprint from the repository and apply `render.yaml`.
 4. Confirm the service health check at `/api/v1/health` and inspect every dashboard module after deployment.
 
+## 🎥 Project Demo
+
+Watch the complete walkthrough of AtmosIQ:
+
+[▶️ Watch AtmosIQ Project Demo](https://youtu.be/CbHFWCw5nHM)
+
 The Blueprint selects Render's Free instance for an initial demo. Free instances sleep after 15 minutes without inbound traffic and may take about a minute to wake. Upgrade the service plan for an always-on deployment or if memory/CPU testing requires it. See `DEPLOYMENT.md`.
 
 ## Scientific and operational limitations
