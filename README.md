@@ -19,6 +19,10 @@ The project is organised into eight phases:
 
 The dashboard contains eight modules: Overview, Station Explorer, Pollution Analytics, Hyperlocal Intelligence, Event Intelligence, Forecast Centre, Model Intelligence, and Data & Methodology.
 
+## Analyst brief and decision-support story
+
+See [AtmosIQ — Hyderabad Air-Quality Data Story](docs/ATMOSIQ_DATA_STORY.md) for a stakeholder-facing summary of station coverage, pollutant patterns, anomaly-review candidates, station/horizon forecast performance, dashboard modules, decision-support use cases, and scientific limitations. The brief links the underlying Phase 3–6 reports and charts so that each conclusion can be traced to its source artefact.
+
 ## Data and reproducibility
 
 The repository is designed to retain:
