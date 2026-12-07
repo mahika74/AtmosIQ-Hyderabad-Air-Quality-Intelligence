@@ -1,0 +1,4 @@
+# Optional dependency for the PyTorch LSTM research experiment.
+# Install from the official PyTorch CPU wheel index on Windows/CI:
+# python -m pip install -r backend/requirements-lstm.txt --index-url https://download.pytorch.org/whl/cpu
+torch>=2.14.1,<2.15
