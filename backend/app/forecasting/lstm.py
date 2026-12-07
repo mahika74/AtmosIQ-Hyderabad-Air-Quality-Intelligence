@@ -647,20 +647,27 @@ def _load_phase5_reference_predictions() -> tuple[pd.DataFrame, str]:
     return reference, run_id
 
 
-def _compare_against_phase5_hgb(
+def _paired_hgb_comparison(
     lstm_predictions: pd.DataFrame,
+    reference: pd.DataFrame,
+    phase5_run_id: str,
 ) -> tuple[pd.DataFrame, pd.DataFrame, str]:
     """Pair LSTM and HGB predictions on identical station/horizon/origin test rows."""
-    reference, phase5_run_id = _load_phase5_reference_predictions()
     reference = reference.rename(
         columns={
             "target_timestamp_utc": "hgb_target_timestamp_utc",
             "actual_pm25_ug_m3": "hgb_actual_pm25_ug_m3",
             "hgb_prediction": "hist_gradient_boosting_prediction_pm25_ug_m3",
         }
-    )
-    keys = ["station", "horizon", "origin_timestamp_utc"]
-    paired = lstm_predictions.merge(
+    ).copy()
+    lstm = lstm_predictions.copy()
+    lstm["_origin_ns"] = pd.to_datetime(lstm["origin_timestamp_utc"], utc=True).astype("int64")
+    reference["_origin_ns"] = pd.to_datetime(reference["origin_timestamp_utc"], utc=True).astype("int64")
+    keys = ["station", "horizon", "_origin_ns"]
+    if reference.duplicated(keys).any():
+        raise ValueError("Phase 5 reference predictions contain duplicate station/horizon/origin keys.")
+
+    paired = lstm.merge(
         reference,
         on=keys,
         how="left",
@@ -679,21 +686,21 @@ def _compare_against_phase5_hgb(
         raise ValueError("LSTM and Phase 5 HGB predictions do not reference identical PM2.5 test targets.")
     lstm_target_times = pd.to_datetime(paired["target_timestamp_utc"], utc=True)
     hgb_target_times = pd.to_datetime(paired["hgb_target_timestamp_utc"], utc=True)
-    if not lstm_target_times.equals(hgb_target_times):
+    if not np.array_equal(lstm_target_times.astype("int64"), hgb_target_times.astype("int64")):
         raise ValueError("LSTM and Phase 5 HGB target timestamps are not identical.")
 
     comparison_rows: list[dict[str, Any]] = []
     for (station, horizon), group in paired.groupby(["station", "horizon"], sort=True):
         actual = pd.to_numeric(group["actual_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
-        lstm = pd.to_numeric(group["lstm_prediction_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
-        hgb = pd.to_numeric(
+        lstm_values = pd.to_numeric(group["lstm_prediction_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
+        hgb_values = pd.to_numeric(
             group["hist_gradient_boosting_prediction_pm25_ug_m3"], errors="coerce"
         ).to_numpy(dtype="float64")
-        valid = np.isfinite(actual) & np.isfinite(lstm) & np.isfinite(hgb)
+        valid = np.isfinite(actual) & np.isfinite(lstm_values) & np.isfinite(hgb_values)
         if not valid.any():
             raise ValueError(f"{station}/{horizon}: no common finite rows for LSTM vs HGB comparison.")
-        lstm_mae = float(mean_absolute_error(actual[valid], lstm[valid]))
-        hgb_mae = float(mean_absolute_error(actual[valid], hgb[valid]))
+        lstm_mae = float(mean_absolute_error(actual[valid], lstm_values[valid]))
+        hgb_mae = float(mean_absolute_error(actual[valid], hgb_values[valid]))
         skill_pct = None if hgb_mae == 0 else (hgb_mae - lstm_mae) / hgb_mae * 100.0
         comparison_rows.append({
             "station": station,
@@ -705,8 +712,17 @@ def _compare_against_phase5_hgb(
             "beats_hist_gradient_boosting": bool(skill_pct is not None and skill_pct > 0),
         })
 
-    paired = paired.drop(columns=["_merge", "hgb_actual_pm25_ug_m3", "hgb_target_timestamp_utc"])
+    paired = paired.drop(
+        columns=["_merge", "_origin_ns", "hgb_actual_pm25_ug_m3", "hgb_target_timestamp_utc"]
+    )
     return paired, pd.DataFrame(comparison_rows), phase5_run_id
+
+
+def _compare_against_phase5_hgb(
+    lstm_predictions: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, str]:
+    reference, phase5_run_id = _load_phase5_reference_predictions()
+    return _paired_hgb_comparison(lstm_predictions, reference, phase5_run_id)
 
 
 def _write_report(summary: dict[str, Any], metrics: pd.DataFrame) -> str:
