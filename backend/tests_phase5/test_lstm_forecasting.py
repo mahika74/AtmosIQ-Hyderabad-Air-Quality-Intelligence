@@ -77,3 +77,59 @@ def test_station_lstm_trains_and_evaluates_all_five_horizons(
     assert result["predictions"]["target_timestamp_utc"].gt(
         result["predictions"]["origin_timestamp_utc"]
     ).all()
+
+
+
+def test_lstm_comparison_pairs_existing_hgb_rows_by_timestamp_not_string_format():
+    from app.forecasting.lstm import _paired_hgb_comparison
+
+    lstm_predictions = pd.DataFrame([
+        {
+            "station": "Test Station",
+            "horizon": "1h",
+            "origin_timestamp_utc": "2025-01-01T00:00:00+00:00",
+            "target_timestamp_utc": "2025-01-01T01:00:00+00:00",
+            "actual_pm25_ug_m3": 10.0,
+            "lstm_prediction_pm25_ug_m3": 12.0,
+        },
+        {
+            "station": "Test Station",
+            "horizon": "1h",
+            "origin_timestamp_utc": "2025-01-01T00:15:00+00:00",
+            "target_timestamp_utc": "2025-01-01T01:15:00+00:00",
+            "actual_pm25_ug_m3": 20.0,
+            "lstm_prediction_pm25_ug_m3": 24.0,
+        },
+    ])
+    hgb_reference = pd.DataFrame([
+        {
+            "station": "Test Station",
+            "horizon": "1h",
+            "origin_timestamp_utc": "2025-01-01 00:00:00+00:00",
+            "target_timestamp_utc": "2025-01-01 01:00:00+00:00",
+            "actual_pm25_ug_m3": 10.0,
+            "hgb_prediction": 15.0,
+        },
+        {
+            "station": "Test Station",
+            "horizon": "1h",
+            "origin_timestamp_utc": "2025-01-01 00:15:00+00:00",
+            "target_timestamp_utc": "2025-01-01 01:15:00+00:00",
+            "actual_pm25_ug_m3": 20.0,
+            "hgb_prediction": 25.0,
+        },
+    ])
+
+    paired, metrics, run_id = _paired_hgb_comparison(
+        lstm_predictions,
+        hgb_reference,
+        "phase5-test-run",
+    )
+
+    assert run_id == "phase5-test-run"
+    assert len(paired) == 2
+    assert metrics.loc[0, "paired_test_n_vs_hist_gradient_boosting"] == 2
+    assert metrics.loc[0, "hist_gradient_boosting_mae_paired"] == 5.0
+    assert metrics.loc[0, "paired_lstm_mae"] == 3.0
+    assert metrics.loc[0, "skill_vs_hist_gradient_boosting_pct"] == 40.0
+    assert bool(metrics.loc[0, "beats_hist_gradient_boosting"]) is True
