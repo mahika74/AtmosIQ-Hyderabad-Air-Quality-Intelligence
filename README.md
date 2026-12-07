@@ -25,7 +25,7 @@ See [AtmosIQ — Hyderabad Air-Quality Data Story](docs/ATMOSIQ_DATA_STORY.md) f
 
 ## Deep-learning forecasting extension
 
-The optional PyTorch LSTM research experiment extends Phase 5 with a station-specific multi-horizon neural model while preserving the existing HistGradientBoosting baselines and reports. See [AtmosIQ PyTorch LSTM Forecasting](docs/ATMOSIQ_PYTORCH_LSTM.md) for architecture, leakage safeguards, installation and execution instructions. It is not enabled for live inference or production promotion.
+The optional PyTorch LSTM research experiment extends Phase 5 with a station-specific multi-horizon neural model while preserving the existing HistGradientBoosting baselines and reports. See [AtmosIQ PyTorch LSTM Forecasting](docs/ATMOSIQ_PYTORCH_LSTM.md) for architecture, leakage safeguards, installation, execution instructions and the recorded evaluation. In the December 7, 2026 run, LSTM achieved positive paired skill against HGB in 5/20 station/horizon evaluations and positive skill against persistence in 9/20. Its sample-count-weighted MAE was 10.835 µg/m³ versus 7.729 µg/m³ for HGB (40.2% higher), so HGB remains the primary candidate. The LSTM is not enabled for live inference or production promotion.
 
 ## Data and reproducibility
 
