@@ -328,7 +328,6 @@ def train_station_lstm(
     train_end_ns = int(train_end.value)
     validation_end_ns = int(validation_end.value)
 
-    feature_matrix, preprocessing, feature_names = _prepare_input_features(frame, train_end_ns)
     timestamps_ns = frame["timestamp_utc"].astype("int64").to_numpy()
     pm25 = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce").astype("float64").to_numpy(copy=True)
     pm25[~np.isfinite(pm25) | (pm25 < 0)] = np.nan
@@ -362,6 +361,14 @@ def train_station_lstm(
     train_counts = train_mask.sum(axis=0)
     validation_counts = validation_mask.sum(axis=0)
     test_counts = test_mask.sum(axis=0)
+    training_origin_positions = np.flatnonzero(train_mask.any(axis=1))
+    if len(training_origin_positions) == 0:
+        raise ValueError(f"{station}: no training origins are available for preprocessing.")
+    latest_training_origin_ns = int(timestamps_ns[origin_indices[training_origin_positions].max()])
+    feature_matrix, preprocessing, feature_names = _prepare_input_features(
+        frame,
+        latest_training_origin_ns,
+    )
     if np.any(train_counts < 500) or np.any(validation_counts < 100) or np.any(test_counts < 100):
         raise ValueError(
             f"{station}: insufficient target observations by horizon; "
