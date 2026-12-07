@@ -23,6 +23,10 @@ The dashboard contains eight modules: Overview, Station Explorer, Pollution Anal
 
 See [AtmosIQ — Hyderabad Air-Quality Data Story](docs/ATMOSIQ_DATA_STORY.md) for a stakeholder-facing summary of station coverage, pollutant patterns, anomaly-review candidates, station/horizon forecast performance, dashboard modules, decision-support use cases, and scientific limitations. The brief links the underlying Phase 3–6 reports and charts so that each conclusion can be traced to its source artefact.
 
+## Deep-learning forecasting extension
+
+The optional PyTorch LSTM research experiment extends Phase 5 with a station-specific multi-horizon neural model while preserving the existing HistGradientBoosting baselines and reports. See [AtmosIQ PyTorch LSTM Forecasting](docs/ATMOSIQ_PYTORCH_LSTM.md) for architecture, leakage safeguards, installation and execution instructions. It is not enabled for live inference or production promotion.
+
 ## Data and reproducibility
 
 The repository is designed to retain:
