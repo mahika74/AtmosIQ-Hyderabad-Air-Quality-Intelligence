@@ -133,3 +133,15 @@ def test_lstm_comparison_pairs_existing_hgb_rows_by_timestamp_not_string_format(
     assert metrics.loc[0, "paired_lstm_mae"] == 3.0
     assert metrics.loc[0, "skill_vs_hist_gradient_boosting_pct"] == 40.0
     assert bool(metrics.loc[0, "beats_hist_gradient_boosting"]) is True
+
+
+
+def test_datetime_resolution_is_normalized_to_nanoseconds_before_split_comparisons():
+    from app.forecasting.lstm import _utc_nanoseconds
+
+    times = pd.date_range("2024-01-01T00:00:00Z", periods=4, freq="15min")
+    values = _utc_nanoseconds(times)
+    expected = np.array([int(pd.Timestamp(value).value) for value in times], dtype=np.int64)
+
+    np.testing.assert_array_equal(values, expected)
+    assert np.all(np.diff(values) == 15 * 60 * 1_000_000_000)
