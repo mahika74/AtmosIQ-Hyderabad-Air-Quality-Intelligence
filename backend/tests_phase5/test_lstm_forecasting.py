@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from app.forecasting.lstm import (
+    LSTMConfig,
+    WindowDataset,
+    _prepare_input_features,
+    train_station_lstm,
+)
+
+
+def test_window_dataset_uses_only_observations_through_forecast_origin():
+    features = np.arange(40 * 3, dtype=np.float32).reshape(40, 3)
+    targets = np.zeros((1, 5), dtype=np.float32)
+    mask = np.ones((1, 5), dtype=np.float32)
+    original = WindowDataset(features, np.array([12]), targets, mask, sequence_length=8)
+
+    changed_future = features.copy()
+    changed_future[13:, :] = -99999.0
+    modified = WindowDataset(changed_future, np.array([12]), targets, mask, sequence_length=8)
+
+    original_window = original[0][0].numpy()
+    modified_window = modified[0][0].numpy()
+    np.testing.assert_array_equal(original_window, modified_window)
+    assert original_window.shape == (8, 3)
+    np.testing.assert_array_equal(original_window, features[5:13])
+
+
+def test_lstm_preprocessing_statistics_are_fit_only_before_training_cutoff(
+    synthetic_pollutant_frame,
+):
+    frame = synthetic_pollutant_frame.copy()
+    timestamps = pd.to_datetime(frame["timestamp_utc"], utc=True)
+    cutoff = int(timestamps.iloc[2000].value)
+
+    _matrix_a, metadata_a, _names_a = _prepare_input_features(frame, cutoff)
+    future_changed = frame.copy()
+    future_mask = timestamps.astype("int64").to_numpy() > cutoff
+    future_changed.loc[future_mask, "pm10_ug_m3"] = 999999.0
+    future_changed.loc[future_mask, "air_temperature_c"] = -999999.0
+
+    _matrix_b, metadata_b, _names_b = _prepare_input_features(future_changed, cutoff)
+
+    assert metadata_a["training_input_rows"] == metadata_b["training_input_rows"]
+    assert metadata_a["imputation_medians"] == metadata_b["imputation_medians"]
+    assert metadata_a["scaler_means"] == metadata_b["scaler_means"]
+    assert metadata_a["scaler_scales"] == metadata_b["scaler_scales"]
+
+
+def test_station_lstm_trains_and_evaluates_all_five_horizons(
+    synthetic_pollutant_frame,
+):
+    config = LSTMConfig(
+        sequence_length=32,
+        hidden_size=8,
+        dropout=0.0,
+        epochs=2,
+        batch_size=64,
+        patience=2,
+        max_train_windows=512,
+        max_validation_windows=256,
+        device="cpu",
+        torch_threads=1,
+    )
+    result = train_station_lstm(synthetic_pollutant_frame, "Test Station", config)
+
+    assert result["station"] == "Test Station"
+    assert len(result["metrics"]) == 5
+    assert set(result["metrics"]["horizon"]) == {"1h", "3h", "6h", "12h", "24h"}
+    assert result["metrics"]["test_n"].gt(0).all()
+    assert np.isfinite(result["metrics"]["mae"]).all()
+    assert result["metadata"]["feature_preprocessing"]["imputation_and_scaling_fit_on_training_period_only"] is True
+    assert result["metadata"]["training"]["device_used"] == "cpu"
+    assert result["checkpoint"]["architecture"]["horizon_count"] == 5
+    assert result["predictions"]["target_timestamp_utc"].gt(
+        result["predictions"]["origin_timestamp_utc"]
+    ).all()
