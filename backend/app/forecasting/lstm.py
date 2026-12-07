@@ -105,6 +105,11 @@ class WindowDataset(Dataset):
         )
 
 
+def _utc_nanoseconds(values: Any) -> np.ndarray:
+    """Normalize timezone-aware datetime values to integer nanoseconds (Pandas 3 may retain us)."""
+    return pd.DatetimeIndex(pd.to_datetime(values, utc=True)).as_unit("ns").asi8
+
+
 def _resolve_device(requested: str) -> torch.device:
     if requested == "auto":
         return torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -147,7 +152,7 @@ def _prepare_input_features(
             values = pd.Series(np.nan, index=frame.index, dtype="float64")
         raw[column] = values.replace([np.inf, -np.inf], np.nan)
 
-    training_rows = timestamps.astype("int64").to_numpy() <= train_end_ns
+    training_rows = _utc_nanoseconds(timestamps) <= train_end_ns
     if int(training_rows.sum()) < 100:
         raise ValueError("Fewer than 100 source rows are available to fit LSTM preprocessing.")
 
@@ -328,7 +333,7 @@ def train_station_lstm(
     train_end_ns = int(train_end.value)
     validation_end_ns = int(validation_end.value)
 
-    timestamps_ns = frame["timestamp_utc"].astype("int64").to_numpy()
+    timestamps_ns = _utc_nanoseconds(frame["timestamp_utc"])
     pm25 = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce").astype("float64").to_numpy(copy=True)
     pm25[~np.isfinite(pm25) | (pm25 < 0)] = np.nan
 
