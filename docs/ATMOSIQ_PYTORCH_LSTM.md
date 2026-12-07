@@ -67,6 +67,24 @@ The run contains:
 
 Latest report and summary pointers are written in \`data/reports/phase5/lstm_runs/\`. Existing Phase 5 HistGradientBoosting reports, models, manifests and dashboard outputs are left untouched.
 
+## Recorded experiment results — 2026-12-07
+
+Run ID: `20261207T072358367327Z`.
+
+- Four station-specific LSTM models were trained and 20 station/horizon test evaluations were completed.
+- Positive paired skill versus the existing HGB model occurred in 5/20 evaluations:
+  - ECIL Kapra: 6h, 12h and 24h.
+  - New Malakpet: 3h and 24h.
+  - IITH Kandi: none.
+  - Zoo Park: none; LSTM MAE was substantially higher than HGB at every horizon.
+- Positive skill versus persistence occurred in 9/20 evaluations.
+- Across the 20 rows, the test-sample-count-weighted mean MAE was 10.835 µg/m³ for LSTM and 7.729 µg/m³ for HGB. This descriptive aggregate is 40.2% higher for LSTM; it is not a pooled estimate over unique independent observations.
+- HGB therefore remains the primary forecasting candidate. The LSTM is retained as a documented research experiment and is not promoted to production.
+
+The strongest LSTM improvements over HGB were at ECIL Kapra 24h (+15.167% paired skill), ECIL Kapra 6h (+6.184%), New Malakpet 24h (+6.704%) and New Malakpet 3h (+6.152%). The small ECIL Kapra 12h improvement was +0.310%.
+
+The complete station/horizon metrics are recorded in the run-specific `LSTM_FORECAST_REPORT.md` and `lstm_metrics_by_station_horizon.csv` artifacts for this run.
+
 ## Interpretation
 
 Do not claim the LSTM is better because it is a neural network. Compare its held-out metrics with the existing HistGradientBoosting models and simple baselines. Report the actual measured results, including any horizons or stations where it performs worse.
