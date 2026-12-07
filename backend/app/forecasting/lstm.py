@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import math
@@ -36,15 +35,15 @@ MODEL_NAME = "pytorch_lstm_multi_horizon"
 @dataclass(frozen=True)
 class LSTMConfig:
     sequence_length: int = 96
-    hidden_size: int = 32
+    hidden_size: int = 24
     dropout: float = 0.10
-    epochs: int = 12
+    epochs: int = 8
     batch_size: int = 256
     learning_rate: float = 0.001
     weight_decay: float = 0.00001
     patience: int = 3
-    max_train_windows: int = 8000
-    max_validation_windows: int = 3000
+    max_train_windows: int = 5000
+    max_validation_windows: int = 1500
     seed: int = 42
     device: str = "auto"
     torch_threads: int = 2
