@@ -164,7 +164,7 @@ def _prepare_input_features(
     local = timestamps.dt.tz_convert("Asia/Kolkata")
     minute_of_day = local.dt.hour.to_numpy(dtype="float64") * 60.0 + local.dt.minute.to_numpy(dtype="float64")
     hour_angle = 2.0 * np.pi * minute_of_day / 1440.0
-    weekday_angle = 2.0 * np.pi * local.dt.dayofweek.to_numpy(dtype="float64") / 7.0
+    weekday_angle = 2.0 * np.pi * local.dt.day_of_week.to_numpy(dtype="float64") / 7.0
     time_frame = pd.DataFrame(
         {
             "hour_sin": np.sin(hour_angle),
@@ -330,7 +330,7 @@ def train_station_lstm(
 
     feature_matrix, preprocessing, feature_names = _prepare_input_features(frame, train_end_ns)
     timestamps_ns = frame["timestamp_utc"].astype("int64").to_numpy()
-    pm25 = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce").astype("float64").to_numpy()
+    pm25 = pd.to_numeric(frame[TARGET_COLUMN], errors="coerce").astype("float64").to_numpy(copy=True)
     pm25[~np.isfinite(pm25) | (pm25 < 0)] = np.nan
 
     horizon_items = list(HORIZONS.items())
