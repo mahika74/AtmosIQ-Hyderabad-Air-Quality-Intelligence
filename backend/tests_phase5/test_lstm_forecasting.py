@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
+
+# PyTorch is an optional Phase 5 extension; the baseline Phase 5 suite must work without it.
+pytest.importorskip("torch")
 
 from app.forecasting.lstm import (
     LSTMConfig,
