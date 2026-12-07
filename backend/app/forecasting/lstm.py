@@ -617,6 +617,98 @@ def _write_csv(frame: pd.DataFrame, path: Path) -> None:
     temporary.replace(path)
 
 
+def _load_phase5_reference_predictions() -> tuple[pd.DataFrame, str]:
+    """Load the verified Phase 5 HGB test predictions for a paired comparison."""
+    summary_path = REPORT_DIR / "phase5_summary.json"
+    if not summary_path.is_file():
+        raise FileNotFoundError(
+            "Existing Phase 5 summary is missing. Run and verify RUN_PHASE5.bat before the LSTM experiment."
+        )
+    phase5_summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    run_id = str(phase5_summary.get("run_id", ""))
+    if not run_id:
+        raise ValueError("Existing Phase 5 summary does not contain a run_id.")
+    reference_path = REPORT_DIR / "runs" / run_id / "forecast_test_predictions.csv"
+    if not reference_path.is_file():
+        raise FileNotFoundError(
+            f"Existing Phase 5 test predictions were not found: {reference_path}"
+        )
+    required = [
+        "station",
+        "horizon",
+        "origin_timestamp_utc",
+        "target_timestamp_utc",
+        "actual_pm25_ug_m3",
+        "hgb_prediction",
+    ]
+    reference = pd.read_csv(reference_path, usecols=required)
+    if reference.duplicated(["station", "horizon", "origin_timestamp_utc"]).any():
+        raise ValueError("Phase 5 reference predictions contain duplicate station/horizon/origin keys.")
+    return reference, run_id
+
+
+def _compare_against_phase5_hgb(
+    lstm_predictions: pd.DataFrame,
+) -> tuple[pd.DataFrame, pd.DataFrame, str]:
+    """Pair LSTM and HGB predictions on identical station/horizon/origin test rows."""
+    reference, phase5_run_id = _load_phase5_reference_predictions()
+    reference = reference.rename(
+        columns={
+            "target_timestamp_utc": "hgb_target_timestamp_utc",
+            "actual_pm25_ug_m3": "hgb_actual_pm25_ug_m3",
+            "hgb_prediction": "hist_gradient_boosting_prediction_pm25_ug_m3",
+        }
+    )
+    keys = ["station", "horizon", "origin_timestamp_utc"]
+    paired = lstm_predictions.merge(
+        reference,
+        on=keys,
+        how="left",
+        validate="one_to_one",
+        indicator=True,
+    )
+    unmatched = int(paired["_merge"].ne("both").sum())
+    if unmatched:
+        raise ValueError(
+            f"Could not pair {unmatched} LSTM test predictions with the existing Phase 5 HGB test output."
+        )
+
+    actual_lstm = pd.to_numeric(paired["actual_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
+    actual_hgb = pd.to_numeric(paired["hgb_actual_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
+    if not np.allclose(actual_lstm, actual_hgb, rtol=0.0, atol=1e-8, equal_nan=True):
+        raise ValueError("LSTM and Phase 5 HGB predictions do not reference identical PM2.5 test targets.")
+    lstm_target_times = pd.to_datetime(paired["target_timestamp_utc"], utc=True)
+    hgb_target_times = pd.to_datetime(paired["hgb_target_timestamp_utc"], utc=True)
+    if not lstm_target_times.equals(hgb_target_times):
+        raise ValueError("LSTM and Phase 5 HGB target timestamps are not identical.")
+
+    comparison_rows: list[dict[str, Any]] = []
+    for (station, horizon), group in paired.groupby(["station", "horizon"], sort=True):
+        actual = pd.to_numeric(group["actual_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
+        lstm = pd.to_numeric(group["lstm_prediction_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
+        hgb = pd.to_numeric(
+            group["hist_gradient_boosting_prediction_pm25_ug_m3"], errors="coerce"
+        ).to_numpy(dtype="float64")
+        valid = np.isfinite(actual) & np.isfinite(lstm) & np.isfinite(hgb)
+        if not valid.any():
+            raise ValueError(f"{station}/{horizon}: no common finite rows for LSTM vs HGB comparison.")
+        lstm_mae = float(mean_absolute_error(actual[valid], lstm[valid]))
+        hgb_mae = float(mean_absolute_error(actual[valid], hgb[valid]))
+        skill_pct = None if hgb_mae == 0 else (hgb_mae - lstm_mae) / hgb_mae * 100.0
+        comparison_rows.append({
+            "station": station,
+            "horizon": horizon,
+            "paired_test_n_vs_hist_gradient_boosting": int(valid.sum()),
+            "paired_lstm_mae": lstm_mae,
+            "hist_gradient_boosting_mae_paired": hgb_mae,
+            "skill_vs_hist_gradient_boosting_pct": skill_pct,
+            "beats_hist_gradient_boosting": bool(skill_pct is not None and skill_pct > 0),
+        })
+
+    paired = paired.drop(columns=["_merge", "hgb_actual_pm25_ug_m3", "hgb_target_timestamp_utc"])
+    return paired, pd.DataFrame(comparison_rows), phase5_run_id
+
+
 def _write_report(summary: dict[str, Any], metrics: pd.DataFrame) -> str:
     rows = [
         "# AtmosIQ — PyTorch LSTM PM2.5 Forecasting Experiment",
@@ -637,7 +729,7 @@ def _write_report(summary: dict[str, Any], metrics: pd.DataFrame) -> str:
         "",
         "## Test results",
         "",
-        "| Station | Horizon | Test N | LSTM MAE | LSTM RMSE | R² | Skill vs persistence | Skill vs rolling 1h | Skill vs seasonal naive |",
+        "| Station | Horizon | Test N | LSTM MAE | HGB MAE (paired) | Skill vs HGB | LSTM RMSE | R² | Skill vs persistence |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in metrics.to_dict(orient="records"):
@@ -646,13 +738,15 @@ def _write_report(summary: dict[str, Any], metrics: pd.DataFrame) -> str:
             return "n/a" if number is None else f"{number:.3f}{suffix}"
         rows.append(
             f"| {row['station']} | {row['horizon']} | {row['test_n']} | {fmt(row['mae'])} | "
-            f"{fmt(row['rmse'])} | {fmt(row['r2'])} | {fmt(row.get('skill_vs_persistence_pct'), '%')} | "
-            f"{fmt(row.get('skill_vs_rolling_1h_pct'), '%')} | {fmt(row.get('skill_vs_seasonal_naive_24h_pct'), '%')} |"
+            f"{fmt(row.get('hist_gradient_boosting_mae_paired'))} | {fmt(row.get('skill_vs_hist_gradient_boosting_pct'), '%')} | "
+            f"{fmt(row['rmse'])} | {fmt(row['r2'])} | {fmt(row.get('skill_vs_persistence_pct'), '%')} |"
         )
     positive = int((pd.to_numeric(metrics["skill_vs_persistence_pct"], errors="coerce") > 0).sum())
+    positive_hgb = int(metrics["beats_hist_gradient_boosting"].sum())
     rows.extend([
         "",
         f"Positive skill vs persistence: {positive}/{len(metrics)} station/horizon comparisons.",
+        f"Positive paired skill vs the existing HistGradientBoosting model: {positive_hgb}/{len(metrics)} comparisons.",
         "",
         "## Interpretation and limitations",
         "",
@@ -724,6 +818,8 @@ def run_lstm_experiment(
 
         metrics = pd.concat(all_metrics, ignore_index=True)
         predictions = pd.concat(all_predictions, ignore_index=True)
+        predictions, hgb_comparison, phase5_reference_run_id = _compare_against_phase5_hgb(predictions)
+        metrics = metrics.merge(hgb_comparison, on=["station", "horizon"], how="left", validate="one_to_one")
         history = pd.DataFrame(all_history)
         _write_csv(metrics, staging / "lstm_metrics_by_station_horizon.csv")
         _write_csv(predictions, staging / "lstm_test_predictions.csv")
@@ -745,6 +841,8 @@ def run_lstm_experiment(
             "device_policy": config.device,
             "models": model_metadata,
             "phase3_provenance": provenance or {},
+            "phase5_reference_run_id": phase5_reference_run_id,
+            "positive_skill_vs_hist_gradient_boosting": int(metrics["beats_hist_gradient_boosting"].sum()),
             "positive_skill_vs_persistence": int(
                 (pd.to_numeric(metrics["skill_vs_persistence_pct"], errors="coerce") > 0).sum()
             ),
