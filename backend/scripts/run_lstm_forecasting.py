@@ -45,8 +45,8 @@ def main() -> int:
     parser.add_argument("--preflight", action="store_true")
     parser.add_argument("--verify-outputs", action="store_true")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
-    parser.add_argument("--epochs", type=int, default=12)
-    parser.add_argument("--max-train-windows", type=int, default=8000)
+    parser.add_argument("--epochs", type=int, default=8)
+    parser.add_argument("--max-train-windows", type=int, default=5000)
     args = parser.parse_args()
 
     if args.verify_outputs:
