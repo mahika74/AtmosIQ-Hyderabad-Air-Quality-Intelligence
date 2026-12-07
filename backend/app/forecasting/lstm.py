@@ -696,9 +696,9 @@ def _paired_hgb_comparison(
     actual_hgb = pd.to_numeric(paired["hgb_actual_pm25_ug_m3"], errors="coerce").to_numpy(dtype="float64")
     if not np.allclose(actual_lstm, actual_hgb, rtol=0.0, atol=1e-8, equal_nan=True):
         raise ValueError("LSTM and Phase 5 HGB predictions do not reference identical PM2.5 test targets.")
-    lstm_target_times = pd.to_datetime(paired["target_timestamp_utc"], utc=True)
-    hgb_target_times = pd.to_datetime(paired["hgb_target_timestamp_utc"], utc=True)
-    if not np.array_equal(lstm_target_times.astype("int64"), hgb_target_times.astype("int64")):
+    lstm_target_times_ns = _utc_nanoseconds(paired["target_timestamp_utc"])
+    hgb_target_times_ns = _utc_nanoseconds(paired["hgb_target_timestamp_utc"])
+    if not np.array_equal(lstm_target_times_ns, hgb_target_times_ns):
         raise ValueError("LSTM and Phase 5 HGB target timestamps are not identical.")
 
     comparison_rows: list[dict[str, Any]] = []
